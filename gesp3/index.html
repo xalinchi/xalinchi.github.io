@@ -162,6 +162,97 @@ const note=document.createElement('p');note.className='muted';note.textContent='
 <script src="../gesp-resources/exam-mistakes-20261209.js?v=1"></script>
 <script src="../gesp-resources/exam-mistakes-20261211.js?v=1"></script>
 <script src="../gesp-resources/exam-mistakes-20261212.js?v=1"></script>
+<script>
+(function importExamMistakes() {
+  'use strict';
+  const questions = [
+  {
+    "id": "gesp3-2025-12-s-13",
+    "topic": "k5",
+    "type": "选择",
+    "text": "以下代码运行后，sum 的结果是（ ）\n\nint arr[5] = {2, 4, 6, 8, 10};\nint sum = 0;\nfor (int i = 0; i < 5; i++) {\n    switch (arr[i] % (1|2)) {\n        case 0: sum += 1; break;\n        case 1: sum += 2; break;\n        case 2: sum += 3; break;\n    }\n}",
+    "options": [
+      "10",
+      "11",
+      "14",
+      "15"
+    ],
+    "answer": 1,
+    "explanation": "选 B。1 | 2 是按位或，结果为 3。五个元素除以 3 的余数依次是 2、1、0、2、1，分别加 3、2、1、3、2，合计 11。",
+    "source": "GESP C++三级 · 2025-12 · 选择第13题"
+  },
+  {
+    "id": "gesp3-2025-12-s-14",
+    "topic": "k7",
+    "type": "选择",
+    "text": "以下关于 C++ 中 abs() 函数的描述，正确的是（ ）",
+    "options": [
+      "abs() 函数可用于计算 int 类型整数的绝对值，头文件为 <cmath> 或 <cstdlib>",
+      "调用 abs(3.14) 可以四舍五入得到 3",
+      "abs(-1, -2) 的返回值是 1",
+      "若传入负数浮点数，abs() 会自动截断小数部分后返回整数绝对值"
+    ],
+    "answer": 0,
+    "explanation": "选 A。abs 求绝对值，只接收一个数值参数。包含 <cmath> 并使用 std::abs(-3.14) 得到 3.14，不会取整。",
+    "source": "GESP C++三级 · 2025-12 · 选择第14题"
+  },
+  {
+    "id": "gesp3-2025-12-j-7",
+    "topic": "k3",
+    "type": "判断",
+    "text": "C++ 表达式 z = a > b ? x : y 等同于：\n\nif (a > b) {\n    z = x;\n} else {\n    z = y;\n}\n\n\n以下代码执行后，输出将会是 2。\n\nint main() {\n    int arr[5] = {1, 2, 3, 4, 5};\n    cout << arr[3 > 2 ? 1 : 2] << endl;\n    return 0;\n}",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": 0,
+    "explanation": "正确。3 > 2 成立，条件表达式取 1。数组下标从 0 开始，arr[1] 是第二个元素，值为 2。",
+    "source": "GESP C++三级 · 2025-12 · 判断第7题"
+  },
+  {
+    "id": "gesp3-2025-12-j-10",
+    "topic": "k7",
+    "type": "判断",
+    "text": "以下代码中，Hello 将被输出 5 次。\n\nfor (int i = 0; i < 5; i++);\n{\n    cout << \"Hello\" << endl;\n}",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": 1,
+    "explanation": "错误。for 末尾的分号构成空循环体。循环结束后，后面的独立代码块只执行一次，所以只输出一次 Hello。",
+    "source": "GESP C++三级 · 2025-12 · 判断第10题"
+  }
+];
+  window.GESP_EXAM_MISTAKES_20261214 = questions;
+  const ids = new Set(bank.map(q => q[10]?.id));
+  for (const q of questions) {
+    if (!ids.has(q.id)) {
+      bank.push([q.topic, q.type, q.text, q.options, q.answer, q.explanation,
+        'exam-mistake', null, null, null,
+        {id: q.id, aliases: [], sources: [q.source]}]);
+      ids.add(q.id);
+    }
+  }
+  if (state.examMistakes20261214Imported) return;
+  const imported = [];
+  for (const q of questions) {
+    const answer = q.options[q.answer];
+    const existing = state.wrong.find(x => x.id === q.id || (x.q === q.text && x.a === answer));
+    if (existing) {
+      existing.mastered = false;
+      existing.source = q.source;
+      existing.e = q.explanation;
+      continue;
+    }
+    imported.push({id: q.id, q: q.text, a: answer,
+      p: '家长标记做错，原作答选项未记录', e: q.explanation,
+      t: q.topic, source: q.source, mastered: false, at: Date.now()});
+  }
+  state.wrong.unshift(...imported);
+  state.examMistakes20261214Imported = true;
+  save();
+})();
+</script>
 <script src="../gesp-resources/streamlined.js?v=20260923"></script>
 <script>
 /* Original C++11 STL extension exercises; concepts checked against OI Wiki. */
