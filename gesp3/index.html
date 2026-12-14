@@ -252,9 +252,9 @@ const note=document.createElement('p');note.className='muted';note.textContent='
   state.examMistakes20261214Imported = true;
   save();
 })();
-(function importMarch2026Mistakes() {
+(function importExamBatches() {
   'use strict';
-  const questions = [
+  const march2026 = [
   {
     "id": "gesp3-2026-03-s-4",
     "screenshotId": "screenshot-20261206-sequencing",
@@ -301,30 +301,134 @@ const note=document.createElement('p');note.className='muted';note.textContent='
     "source": "GESP C++三级 · 2026-03 · 判断第6题"
   }
 ];
-  const ids = new Set(bank.map(q => q[10]?.id));
-  for (const q of questions) {
-    if (!ids.has(q.id)) {
-      bank.push([q.topic, q.type, q.text, q.options, q.answer, q.explanation,
-        'exam-mistake', null, null, null,
-        {id: q.id, aliases: [], sources: [q.source]}]);
-    }
+  const december2024 = [
+  {
+    "id": "gesp3-2024-12-s-10",
+    "topic": "k4",
+    "type": "选择",
+    "text": "下列程序中，假设一个字符占用的内存空间是 1 ，下列程序中，ch 占用的内存空间是( )\n\nchar ch[] = \"hello world\";\nsize_t ret = strlen(ch);\ncout << ret << endl;",
+    "options": [
+      "11",
+      "10",
+      "13",
+      "12"
+    ],
+    "answer": 3,
+    "explanation": "选 D。两个单词共 10 个字母，加上空格和末尾的空字符，共占 12 字节。strlen 只算结束符前的 11 个字符。",
+    "source": "GESP C++三级 · 2024-12 · 选择第10题"
+  },
+  {
+    "id": "gesp3-2024-12-s-12",
+    "topic": "k6",
+    "type": "选择",
+    "text": "想要计算从数字 n 到数字 m 之间（包含 n 和 m）有多少个数字 d 出现，下列程序哪个能够实现（ ）。",
+    "options": [
+      "int n,m,res,d;\ncin >> n >> m>>d;\nfor(int i = n+1; i <= m; i++){\n    int temp = i;\n    while(temp){\n        if(temp % 10 == d) res++;\n        temp /= 10;\n    }\n}\ncout << res << endl;\nreturn 0;",
+      "int n,m,res,d;\ncin >> n >> m>>d;\nfor(int i = n; i <= m; i++){\n    int temp = i;\n    while(temp){\n        if(temp % 10 = d) res++;\n        temp /= 10;\n    }\n}\ncout << res << endl;\nreturn 0;",
+      "int n,m,res=0,d;\ncin >> n >> m>>d;\nfor(int i = n; i <= m; i++){\n    int temp = i;\n    while(temp){\n        if(temp % 10 == d) res++;\n        temp /= 10;\n    }\n}\ncout << res << endl;\nreturn 0;",
+      "int n,m,res=0,d;\ncin >> n >> m>>d;\nfor(int i = n; i <= m; i++){\n    while(temp){\n        if(temp % 10 == d) res++;\n        temp /= 10;\n    }\n}\ncout << res << endl;\nreturn 0;"
+    ],
+    "answer": 2,
+    "explanation": "选 C。按正整数区间计数，先将 res 清零，再从 n 到 m 逐个拆位。10 到 12 中的 1 共出现 4 次。A 漏掉 n，B 把比较写成赋值，D 缺少 temp 的声明和初始化。若区间包含 0 且要统计数字 0，还需单独处理整数 0。",
+    "source": "GESP C++三级 · 2024-12 · 选择第12题"
+  },
+  {
+    "id": "gesp3-2024-12-s-15",
+    "topic": "k1",
+    "type": "选择",
+    "text": "工人工作一天，会得到一个金环作为工资报酬，某个工作需要 15 天完成，一条 15 个环的金环项链，为了严格执行每天工作结束时，完成对工人工资的结算，最少需要将金环项链剪裁成几段，每段几个金环（ ）",
+    "options": [
+      "4 段，分别是 1、2、4、8",
+      "15 段，每段 1 个",
+      "6 段，分别是 3、3、3、3、2、1",
+      "9 段，分别是 2、2、2、2、2、2、1、1、1"
+    ],
+    "answer": 0,
+    "explanation": "选 A。允许找零时，1、2、4、8 可以组合出 0 到 15。例如第 4 天收回 1 和 2，交出 4。三段最多只有 8 种组合，无法覆盖含起点在内的 16 种余额。",
+    "source": "GESP C++三级 · 2024-12 · 选择第15题"
+  },
+  {
+    "id": "gesp3-2024-12-j-2",
+    "topic": "k1",
+    "type": "判断",
+    "text": "使用原码进行的计算，2 + (-1) 的结果是 -3",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": 0,
+    "explanation": "按题意判正确。把 8 位原码的位串直接相加，00000010 + 10000001 = 10000011，按原码读作 −3。实际数学和是 1，原码做异号加法应比较绝对值后相减。",
+    "source": "GESP C++三级 · 2024-12 · 判断第2题"
+  },
+  {
+    "id": "gesp3-2024-12-j-5",
+    "topic": "k5",
+    "type": "判断",
+    "text": "下列程序输出的是 A\n\nchar x=65;\nx=x&00001111;\ncout<<x<<endl;",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": 0,
+    "explanation": "正确。C++ 中前导 0 表示八进制。00001111 等于十进制 585，即 512 + 64 + 8 + 1。65 的两个置位都保留，按位与后仍为 65，按 ASCII 输出 A。",
+    "source": "GESP C++三级 · 2024-12 · 判断第5题"
+  },
+  {
+    "id": "gesp3-2024-12-j-7",
+    "topic": "k4",
+    "type": "判断",
+    "text": "string ch=\"chen\";\ncout<<ch[4]<<endl;\n\n该段程序将不能正确执行",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": 1,
+    "explanation": "错误。C++11 中 ch.size() 为 4，读取 ch[4] 得到空字符，程序可以执行。最后一个可见字母 n 的下标是 3。",
+    "source": "GESP C++三级 · 2024-12 · 判断第7题"
+  },
+  {
+    "id": "gesp3-2024-12-j-10",
+    "topic": "k1",
+    "type": "判断",
+    "text": "CCF(十六进制) = 12363(七进制)",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": 0,
+    "explanation": "正确。十六进制 CCF = 12×256 + 12×16 + 15 = 3279。七进制 12363 = 2401 + 2×343 + 3×49 + 6×7 + 3 = 3279。",
+    "source": "GESP C++三级 · 2024-12 · 判断第10题"
   }
-  if (state.examMistakesMarch2026Imported) return;
-  for (const q of questions) {
-    const answer = q.options[q.answer];
-    let item = state.wrong.find(x => x.id === q.id ||
-      (q.screenshotId && x.screenshotId === q.screenshotId) ||
-      (x.q === q.text && x.a === answer));
-    if (!item) {
-      item = {p: '家长标记做错，原作答选项未记录', at: Date.now()};
-      state.wrong.unshift(item);
+];
+  importBatch(march2026, 'examMistakesMarch2026Imported');
+  importBatch(december2024, 'examMistakesDecember2024Imported');
+
+  function importBatch(questions, flag) {
+    const ids = new Set(bank.map(q => q[10]?.id));
+    for (const q of questions) {
+      if (!ids.has(q.id)) {
+        bank.push([q.topic, q.type, q.text, q.options, q.answer, q.explanation,
+          'exam-mistake', null, null, null,
+          {id: q.id, aliases: [], sources: [q.source]}]);
+      }
     }
-    Object.assign(item, {id: q.id, q: q.text, a: answer, e: q.explanation,
-      t: q.topic, source: q.source, mastered: false});
-    if (q.screenshotId) item.screenshotId = q.screenshotId;
+    if (state[flag]) return;
+    for (const q of questions) {
+      const answer = q.options[q.answer];
+      let item = state.wrong.find(x => x.id === q.id ||
+        (q.screenshotId && x.screenshotId === q.screenshotId) ||
+        (x.q === q.text && x.a === answer));
+      if (!item) {
+        item = {p: '家长标记做错，原作答选项未记录', at: Date.now()};
+        state.wrong.unshift(item);
+      }
+      Object.assign(item, {id: q.id, q: q.text, a: answer, e: q.explanation,
+        t: q.topic, source: q.source, mastered: false});
+      if (q.screenshotId) item.screenshotId = q.screenshotId;
+    }
+    state[flag] = true;
+    save();
   }
-  state.examMistakesMarch2026Imported = true;
-  save();
 })();
 </script>
 <script src="../gesp-resources/streamlined.js?v=20260923"></script>
