@@ -252,6 +252,80 @@ const note=document.createElement('p');note.className='muted';note.textContent='
   state.examMistakes20261214Imported = true;
   save();
 })();
+(function importMarch2026Mistakes() {
+  'use strict';
+  const questions = [
+  {
+    "id": "gesp3-2026-03-s-4",
+    "screenshotId": "screenshot-20261206-sequencing",
+    "topic": "k5",
+    "type": "选择",
+    "text": "关于以下程序段，说法正确的是（ ）。\n\nint x = 10;\ncout << (x++) + (++x) << endl;",
+    "options": [
+      "C++11 标准中，这是未定义行为，不同的环境有可能出现不同的结果",
+      "22",
+      "21",
+      "20"
+    ],
+    "answer": 0,
+    "explanation": "选 A。加号两侧都修改 x，两次修改之间没有规定先后顺序，C++11 中属于未定义行为，无法确定输出。",
+    "source": "GESP C++三级 · 2026-03 · 选择第4题"
+  },
+  {
+    "id": "gesp3-2026-03-s-15",
+    "topic": "k4",
+    "type": "选择",
+    "text": "模拟 “字符串加密”：规则为 “每个字符 ASCII 码 + 3，若超过 z (122) 则从 a 重新开始”，以下代码中正确的条件判断是：（ ）\n\nfor (int i = 0; i < str.length(); i++) {\n    // 需补充条件：\n    _______________________\n    else {\n        str[i] += 3;\n    }\n}",
+    "options": [
+      "if (str[i] > 122) str[i] = str[i] + 3 - 26;",
+      "if (str[i] > 122) str[i] = str[i] - 26;",
+      "if (str[i] + 3 > 122) str[i] = str[i] - 26;",
+      "if (str[i] + 3 > 'z') str[i] = 'a' + (str[i] + 3 - 'z') - 1;"
+    ],
+    "answer": 3,
+    "explanation": "选 D。先检查加 3 后是否越过 z。越界时应加 3 再减 26，即减 23。原卷 C 项只减 26，漏掉了加 3。用 x 验算，D 得到 a。",
+    "source": "GESP C++三级 · 2026-03 · 选择第15题"
+  },
+  {
+    "id": "gesp3-2026-03-j-6",
+    "screenshotId": "screenshot-20261206-ascii",
+    "topic": "k1",
+    "type": "判断",
+    "text": "已知大写字符 A 的 ASCII 编码的十六进制表示为 0x41，计算字符 m 的 ASCII 编码的八进制表示为 155（八进制）。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": 0,
+    "explanation": "正确。A 的 ASCII 码为 65，a 为 97，m 为 97 + 12 = 109。109 = 1×64 + 5×8 + 5，八进制为 155。",
+    "source": "GESP C++三级 · 2026-03 · 判断第6题"
+  }
+];
+  const ids = new Set(bank.map(q => q[10]?.id));
+  for (const q of questions) {
+    if (!ids.has(q.id)) {
+      bank.push([q.topic, q.type, q.text, q.options, q.answer, q.explanation,
+        'exam-mistake', null, null, null,
+        {id: q.id, aliases: [], sources: [q.source]}]);
+    }
+  }
+  if (state.examMistakesMarch2026Imported) return;
+  for (const q of questions) {
+    const answer = q.options[q.answer];
+    let item = state.wrong.find(x => x.id === q.id ||
+      (q.screenshotId && x.screenshotId === q.screenshotId) ||
+      (x.q === q.text && x.a === answer));
+    if (!item) {
+      item = {p: '家长标记做错，原作答选项未记录', at: Date.now()};
+      state.wrong.unshift(item);
+    }
+    Object.assign(item, {id: q.id, q: q.text, a: answer, e: q.explanation,
+      t: q.topic, source: q.source, mastered: false});
+    if (q.screenshotId) item.screenshotId = q.screenshotId;
+  }
+  state.examMistakesMarch2026Imported = true;
+  save();
+})();
 </script>
 <script src="../gesp-resources/streamlined.js?v=20260923"></script>
 <script>
