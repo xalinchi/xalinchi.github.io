@@ -531,6 +531,95 @@ const note=document.createElement('p');note.className='muted';note.textContent='
     "source": "GESP C++三级 · 2024-09 · 判断第10题"
   }
 ];
+  const september2026 = [
+  {
+    "id": "gesp3-2026-09-s-3",
+    "topic": "k7",
+    "type": "选择",
+    "text": "程序输出什么？\nint x = 1;\nfor (int i = 0; i = 0; i <= 5) {\n    x++;\n}\ncout << x << endl;",
+    "options": [
+      "1",
+      "10",
+      "15",
+      "程序编译错误"
+    ],
+    "answer": 0,
+    "explanation": "选 A。for 中间的 i = 0 是赋值，表达式的值为 0，条件为假。循环体一次也不执行，x 保持为 1。",
+    "source": "GESP C++三级 · 2026-09 · 选择第3题（整理版）"
+  },
+  {
+    "id": "gesp3-2026-09-s-5",
+    "topic": "k5",
+    "type": "选择",
+    "text": "运行以下代码，count 的输出值是多少？\nint x = 2026, count = 0;\nwhile (x > 0) {\n    count++;\n    x = x & (x - 1);\n}\ncout << count << endl;",
+    "options": [
+      "2026",
+      "8",
+      "16",
+      "32"
+    ],
+    "answer": 1,
+    "explanation": "选 B。每轮清除 x 二进制中最右边的一个 1。2026 的二进制是 11111101010，共有 8 个 1，因此循环 8 次。",
+    "source": "GESP C++三级 · 2026-09 · 选择第5题（整理版）"
+  },
+  {
+    "id": "gesp3-2026-09-s-6",
+    "topic": "k5",
+    "type": "选择",
+    "text": "按 C++11 规则，哪一项关于位运算的说法有误？",
+    "options": [
+      "若数组中一个数只出现一次、其余数各出现两次，全部异或能找出这个数。",
+      "左移时若高位丢失，结果可能与数学上的乘法结果不同。",
+      "有符号整数左移发生溢出时，结果一定确定。",
+      "二进制末两位为 00 的整数能被 4 整除。"
+    ],
+    "answer": 2,
+    "explanation": "选 C。C++11 中，非负有符号数左移后的数学结果若连对应无符号类型都无法表示，行为未定义。A 利用相同数异或得 0，D 可由末两位的位权判断。",
+    "source": "GESP C++三级 · 2026-09 · 选择第6题（整理版）"
+  },
+  {
+    "id": "gesp3-2026-09-s-13",
+    "topic": "k4",
+    "type": "选择",
+    "text": "关于 C++ string 的成员函数，哪一项有误？",
+    "options": [
+      "size() 与 length() 等价，均不计额外的结尾空字符。",
+      "s.empty() 在 s 为空时返回 true，否则返回 false。",
+      "s.substr(pos) 从合法起点 pos 一直取到末尾。",
+      "s.erase(2) 只删除下标 2 的一个字符。"
+    ],
+    "answer": 3,
+    "explanation": "选 D。以 abcde 为例，erase(2) 从下标 2 删到末尾，留下 ab。只删一个字符应写 erase(2, 1)，留下 abde。",
+    "source": "GESP C++三级 · 2026-09 · 选择第13题（整理版）"
+  },
+  {
+    "id": "gesp3-2026-09-j-2",
+    "topic": "k1",
+    "type": "判断",
+    "text": "求 −13 的补码时，从正数 13 的二进制最右端向左找到第一个 1，保留这个 1 及左边各位，将它右边的各位取反。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": 1,
+    "explanation": "错误。应保留最右侧的 1 和它右边的各位，翻转它左边的所有位。以 8 位为例，00001101 变成 11110011。",
+    "source": "GESP C++三级 · 2026-09 · 判断第2题（整理版）"
+  },
+  {
+    "id": "gesp3-2026-09-j-8",
+    "topic": "k5",
+    "type": "判断",
+    "text": "判断下列代码是否输出 98。\nint a = 'a', b = 'b';\nif (a > 0 || b++ > 0) {\n}\ncout << b;",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": 0,
+    "explanation": "正确。按 ASCII 编码，a 为 97，左侧条件成立，逻辑或短路，右侧 b++ 不执行。b 是 int，输出 98。",
+    "source": "GESP C++三级 · 2026-09 · 判断第8题（整理版）"
+  }
+];
+  importBatch(september2026, 'examMistakesSeptember2026Imported');
   importBatch(september2024, 'examMistakesSeptember2024Imported');
   importBatch(june2024, 'examMistakesJune2024Imported');
   importBatch(march2026, 'examMistakesMarch2026Imported');
