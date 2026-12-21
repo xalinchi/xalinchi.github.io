@@ -400,6 +400,139 @@ const note=document.createElement('p');note.className='muted';note.textContent='
     "source": "GESP C++三级 · 2024-12 · 判断第10题"
   }
 ];
+  const june2024 = [
+  {
+    "id": "gesp3-2024-06-s-1",
+    "topic": "k1",
+    "type": "选择",
+    "text": "小杨父母带他到某培训机构给他报名参加 CCF 组织的 GESP 认证考试的第 1 级，那他可以选择的认证语言有（ ）种。",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": 2,
+    "explanation": "选 C。按 2024 年 6 月的认证设置，一级有图形化编程（Scratch）、Python 和 C++ 三种选择。",
+    "source": "GESP C++三级 · 2024-06 · 选择第1题"
+  },
+  {
+    "id": "gesp3-2024-06-s-15",
+    "topic": "k4",
+    "type": "选择",
+    "text": "如果执行下面 C++ 代码后，输出的结果是“gesp ccf org cn ”，则横线上应填入哪个代码？（ ）\n\n#include <iostream>\nusing namespace std;\nint main() {\n    string str = \"gesp.ccf.org.cn\";\n    string delimiter = \".\";\n    string result=\"\";\n    string token;\n    size_t found = str.find(delimiter);\n    while (found != string::npos) {\n        token = str.substr(0, found);\n        result += token;\n        result += \" \";\n        __________________________ // 在此处填入代码\n        found = str.find(delimiter);\n    }\n    //最后一部分\n    result += str;\n    result += \" \";\n    cout << result << endl;\n    return 0;\n}",
+    "options": [
+      "str = str.substr(found + delimiter.length(), str.length() - 1);",
+      "str = str.substr(found, str.length());",
+      "str = str.substr(found, str.length() - 1);",
+      "以上都不对"
+    ],
+    "answer": 0,
+    "explanation": "选 A。第一次找到点号的下标为 4，跳过它后从下标 5 截取，剩下 ccf.org.cn。substr 的长度超过剩余字符数时会取到末尾。B、C 都保留了点号，下一次查找仍会找到它。",
+    "source": "GESP C++三级 · 2024-06 · 选择第15题"
+  },
+  {
+    "id": "gesp3-2024-06-j-1",
+    "topic": "k1",
+    "type": "判断",
+    "text": "GESP 测试是对认证者的编程能力进行等级认证，同一级别的能力基本上与编程语言无关。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": 0,
+    "explanation": "正确。GESP 同一级别主要考查相应的编程能力。不同语言的语法可以不同，题目说的是能力要求基本相当。",
+    "source": "GESP C++三级 · 2024-06 · 判断第1题"
+  },
+  {
+    "id": "gesp3-2024-06-j-9",
+    "topic": "k3",
+    "type": "判断",
+    "text": "执行下面 C++ 代码后，输出的结果不可能是 89781。（ ）\n\n#include <iostream>\n#include <cstdlib> // 为了使用 rand() 和 srand()\n#include <ctime> // 为了使用 time()\nusing namespace std;\nint main() {\n    // 设置随机种子\n    srand(time(NULL));\n    int i = 1;\n    int s[5];\n    while(i <= 5)\n    {\n        int a = rand() % 10;\n        if(a % 3 == (i + 1) % 3)\n            s[i++] = a;\n    }\n    for(int i = 1; i <= 5; i++)\n        cout << s[i];\n    cout << endl;\n    return 0;\n}",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": 0,
+    "explanation": "按原卷判正确。第 5 位要求 a % 3 == 6 % 3，即余数为 0，只能是 0、3、6、9，不能是 1。原代码中 int s[5] 的合法下标为 0～4，读写 s[5] 会导致未定义行为。按题意应改为 int s[6] 后再推断输出。",
+    "source": "GESP C++三级 · 2024-06 · 判断第9题"
+  }
+];
+  const september2024 = [
+  {
+    "id": "gesp3-2024-09-s-1",
+    "topic": "k7",
+    "type": "选择",
+    "text": "下列代码中，输出结果是（ ）\n\n#include<iostream>\nusing namespace std;\nint main()\n{\n    double a=0.9;\n    double b=1.0;\n    if(((b-a)==0.1))\n    {\n        cout<<\"Equal\"<<endl;\n    }\n    else\n    {\n        cout<<\"Not equal\"<<endl;\n    }\n}",
+    "options": [
+      "Equal",
+      "Not equal",
+      "程序不能正确执行",
+      "没有输出"
+    ],
+    "answer": 1,
+    "explanation": "选 B。常见 double 中，1.0 − 0.9 约为 0.09999999999999998，与 0.1 的存储值不同，输出 Not equal。",
+    "source": "GESP C++三级 · 2024-09 · 选择第1题"
+  },
+  {
+    "id": "gesp3-2024-09-s-10",
+    "topic": "k5",
+    "type": "选择",
+    "text": "下列程序中，result 和 result2 输出分别是( )\n\nlong a = 123;\nint b = 1;\nlong result = a & b;\ncout << result << endl;\nlong a2 = -123;\nunsigned int b2 = -1;\nlong result2 = a2 & b2;\ncout << result2 << endl;",
+    "options": [
+      "123 -1",
+      "123 -123",
+      "1 -1",
+      "1 -123"
+    ],
+    "answer": 3,
+    "explanation": "原卷选 D。123 的最低位为 1，故 123 & 1 得 1。在 long 与 unsigned int 均为 32 位的常见补码环境中，b2 的 32 位全为 1，按位与后转回 long 得 −123。若 long 为 64 位而 unsigned int 为 32 位，结果为 4294967173，选项未覆盖此情况。",
+    "source": "GESP C++三级 · 2024-09 · 选择第10题"
+  },
+  {
+    "id": "gesp3-2024-09-s-11",
+    "topic": "k7",
+    "type": "选择",
+    "text": "小陈种植一批农作物，第一天需要浇水一次，随后的两天（第 2、第 3 天），每天需要浇水 2 次，再随后的 3 天（第 4、第 5、第 6 天），需要每天浇水 3 次，这样持续下去，随后的 n 天，每天需要浇水 n 次。请问在 100 天里，总共浇了多少次水（ ）",
+    "options": [
+      "994",
+      "996",
+      "995",
+      "945"
+    ],
+    "answer": 3,
+    "explanation": "选 D。前 13 组共 1 + … + 13 = 91 天，浇水 1² + … + 13² = 819 次。剩余 9 天每天 14 次，共 819 + 126 = 945 次。",
+    "source": "GESP C++三级 · 2024-09 · 选择第11题"
+  },
+  {
+    "id": "gesp3-2024-09-j-3",
+    "topic": "k5",
+    "type": "判断",
+    "text": "~1 = 1111 1110。（ ）",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": 0,
+    "explanation": "按题目展示的低 8 位判正确。0000 0001 逐位取反得 1111 1110。C++ 中整数 1 的类型为 int，取反作用于全部位，常见补码环境下结果为 −2。",
+    "source": "GESP C++三级 · 2024-09 · 判断第3题"
+  },
+  {
+    "id": "gesp3-2024-09-j-10",
+    "topic": "k1",
+    "type": "判断",
+    "text": "def(十六进制) = 103231(五进制)。（ ）",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": 1,
+    "explanation": "错误。十六进制 DEF = 13×256 + 14×16 + 15 = 3567。五进制 103231 = 3125 + 375 + 50 + 15 + 1 = 3566，相差 1。",
+    "source": "GESP C++三级 · 2024-09 · 判断第10题"
+  }
+];
+  importBatch(september2024, 'examMistakesSeptember2024Imported');
+  importBatch(june2024, 'examMistakesJune2024Imported');
   importBatch(march2026, 'examMistakesMarch2026Imported');
   importBatch(december2024, 'examMistakesDecember2024Imported');
 
