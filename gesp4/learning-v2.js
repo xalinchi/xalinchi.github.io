@@ -186,7 +186,7 @@ function beginReview(id){
  const granular=exact.filter(y=>y[10]?.family===family);let pool=granular.length>=3?granular:exact.length>=3?exact:bank.filter(y=>y[0]===x.t&&y[2]!==x.q&&y!==q);
  pool=[...new Map(pool.map(y=>[y[2],y])).values()];
  if(pool.length<3){$('mistakePractice').textContent='该考点暂无足够的新题，请先查看对应视频。';return;}
- reviewRun={id,phase:q?'original':'variants',q,streak:0,seen:new Set(),pool,exact:exact.length>=3,family};
+ reviewRun={id,phase:q?'original':'variants',q,streak:0,seen:new Set(),correctIds:new Set(),pool,exact:exact.length>=3,family};
  $('mistakeList').innerHTML='';
  if(q)showReview(q);else{
  $('mistakePractice').innerHTML='<div class="feedback"><h3>第一步 · 重做原题</h3><p>'+h(x.source||topics[x.t]||'历史错题')+' · '+h(x.q)+'</p><p>'+(x.sourceUrl?link(x.sourceUrl,'打开原题所在试卷')+'。先在原卷独立作答并核对。':'请先独立重做，再核对原有答案：'+h(x.a)+'。 '+h(x.e||''))+' 然后练同类新题。</p><button class="primary" id="externalRedo">原题已重做正确，开始举一反三</button><button id="g4ReviewExit">返回错题库</button></div>';
@@ -195,7 +195,7 @@ function beginReview(id){
 }
 function chooseReview(){
  let run=reviewRun;if(!run)return;
- let pool=run.pool.filter(q=>!run.seen.has(q[10].id));if(!pool.length){run.seen.clear();pool=run.pool;}
+ let pool=run.pool.filter(q=>!run.seen.has(q[10].id)&&!run.correctIds.has(q[10].id));if(!pool.length){run.seen.clear();pool=run.pool.filter(q=>!run.correctIds.has(q[10].id));}
  let q=pool[Math.floor(Math.random()*pool.length)];run.seen.add(q[10].id);showReview(q);
 }
 function showReview(q){
@@ -208,7 +208,7 @@ $('mistakePractice').addEventListener('click',e=>{
  const ok=record(q,i,{wrong:r.phase!=='original'});$('mistakePractice').querySelectorAll('[data-g4-review-pick]').forEach((el,j)=>{el.disabled=true;if(j===q[4])el.classList.add('correct');else if(j===i)el.classList.add('wrong');});
  const x=state.wrong.find(x=>x.id===r.id);
  if(r.phase==='original'){if(!ok&&x){x.attempts=(x.attempts||1)+1;x.mastered=false;x.p=q[3][i];}}
- else {r.streak=ok?r.streak+1:0;if(ok){state.reviewCorrect++;if(state.reviewCorrect%10===0)state.food++;}if(r.streak===3&&x){x.mastered=true;x.masteredAt=Date.now();}}
+ else {r.streak=ok?r.streak+1:0;if(ok)r.correctIds.add(q[10].id);else r.correctIds.clear();if(ok){state.reviewCorrect++;if(state.reviewCorrect%10===0)state.food++;}if(r.streak===3&&x){x.mastered=true;x.masteredAt=Date.now();}}
  save();
  const done=r.phase==='variants'&&r.streak===3;
  $('g4ReviewFeedback').innerHTML='<div class="feedback"><b>'+(ok?'正确！':'答错了，先理解解析。')+'</b><p>正确答案：'+h(q[3][q[4]])+'<br>'+h(q[5])+'</p>'+(r.phase==='variants'?'<p>连续答对 '+r.streak+'/3；答错重新计数。</p>':'')+'</div><button class="primary" id="g4ReviewNext">'+(done?'已掌握，返回错题库':r.phase==='original'?(ok?'开始举一反三':'重做原题'):'下一道新题')+'</button>';
