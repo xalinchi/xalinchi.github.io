@@ -121,7 +121,7 @@ function findFamily(q){if(q?.[10]?.family)return q[10].family;
  return (patterns[t]||[]).find(([id,re])=>re.test(s))?.[0]||null;
 }
 const questionById=id=>bank.find(q=>q[10]?.id===id);
-function original(x){return questionById(x.qid)||bank.find(q=>(q[2]===x.q||q[10]?.aliases?.includes(x.q))&&q[3][q[4]]===x.a);}
+function original(x){const direct=questionById(x.qid);return (direct&&direct[3][direct[4]]===x.a?direct:null)||bank.find(q=>(q[2]===x.q||q[10]?.aliases?.includes(x.q))&&q[3][q[4]]===x.a);}
 function addWrong(q,i,extra={}){
  const x=state.wrong.find(x=>x.q===q[2]&&x.a===q[3][q[4]]);
  const fields={qid:q[10]?.id,family:findFamily(q),q:q[2],p:i==null?null:q[3][i],a:q[3][q[4]],e:q[5],t:q[0],at:Date.now(),mastered:false,...extra};
@@ -178,16 +178,16 @@ function renderWrong(){
 $('mistakeList').onclick=e=>{const b=e.target.closest('[data-review-id]');if(b)beginReview(b.dataset.reviewId);};
 function beginReview(id){
  const x=state.wrong.find(x=>x.id===id);if(!x)return;
- const q=original(x);let family=x.family||findFamily(q||[x.t,'',x.q]),exact=bank.filter(y=>findFamily(y)===family&&y[2]!==x.q&&y!==q);
+ const q=original(x);let family=x.family||findFamily(q||[x.t,'',x.q]),exact=family?bank.filter(y=>findFamily(y)===family&&y[2]!==x.q&&y!==q):[];
  const granular=exact.filter(y=>y[10]?.family===family);let pool=granular.length>=3?granular:exact.length>=3?exact:bank.filter(y=>y[0]===x.t&&y[2]!==x.q&&y!==q);
  pool=[...new Map(pool.map(y=>[y[2],y])).values()];
  if(pool.length<3){$('mistakePractice').textContent='该考点暂无足够的新题，请先查看对应视频。';return;}
  reviewRun={id,phase:q?'original':'variants',q,streak:0,seen:new Set(),pool,exact:exact.length>=3,family};
  $('mistakeList').innerHTML='';
- if(q)showReview(q);else if(x.sourceUrl){
- $('mistakePractice').innerHTML='<div class="feedback"><h3>第一步 · 重做原题</h3><p>'+h(x.source)+' · '+h(x.q)+'</p><p>'+link(x.sourceUrl,'打开原题所在试卷')+'。先在原卷独立作答并核对，然后练同类新题。</p><button class="primary" id="externalRedo">原题已重做正确，开始举一反三</button><button id="g4ReviewExit">返回错题库</button></div>';
+ if(q)showReview(q);else{
+ $('mistakePractice').innerHTML='<div class="feedback"><h3>第一步 · 重做原题</h3><p>'+h(x.source||topics[x.t]||'历史错题')+' · '+h(x.q)+'</p><p>'+(x.sourceUrl?link(x.sourceUrl,'打开原题所在试卷')+'。先在原卷独立作答并核对。':'请先独立重做，再核对原有答案：'+h(x.a)+'。 '+h(x.e||''))+' 然后练同类新题。</p><button class="primary" id="externalRedo">原题已重做正确，开始举一反三</button><button id="g4ReviewExit">返回错题库</button></div>';
  $('externalRedo').onclick=chooseReview;$('g4ReviewExit').onclick=renderWrong;
- }else chooseReview();
+ }
 }
 function chooseReview(){
  let run=reviewRun;if(!run)return;
