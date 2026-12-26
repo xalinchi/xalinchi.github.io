@@ -172,7 +172,7 @@ function renderWrong(){
  $('mistakeStats').innerHTML='<div class="stat"><div class="big">'+rows.length+'</div>独立错题</div><div class="stat"><div class="big">'+pending+'</div>待巩固</div><div class="stat"><div class="big">'+(rows.length-pending)+'</div>已掌握</div>';
  $('mistakePractice').innerHTML='';reviewRun=null;
  const filtered=rows.filter(x=>(showMastered||!x.mastered)&&(!wrongFilter||x.t===wrongFilter));
- $('mistakeList').innerHTML='<div class="actions"><label>知识点 <select id="wrongTopic"><option value="">全部</option>'+Object.entries(topics).map(([k,v])=>'<option value="'+k+'" '+(wrongFilter===k?'selected':'')+'>'+h(v)+'</option>').join('')+'</select></label><label class="resource-check"><input id="showG4Mastered" type="checkbox" '+(showMastered?'checked':'')+'>显示已掌握</label></div>'+ (filtered.map(x=>'<article class="mistake"><div class="topichead"><span class="tag '+(x.mastered?'':'danger')+'">'+(x.mastered?'已掌握':'待巩固')+'</span><small>'+h(x.source||topics[x.t])+' · 错 '+(x.attempts||1)+' 次</small></div><div class="question" style="white-space:pre-wrap">'+h(x.q)+'</div><p>错误选择：'+h(x.p??'未作答 / 未记录')+'<br>正确答案：'+h(x.a)+'</p><p class="muted">'+h(x.e||'')+'</p><button class="primary" data-review-id="'+h(x.id)+'">重做原题 → 举一反三</button></article>').join('')||'<p>没有符合条件的错题。</p>');
+ $('mistakeList').innerHTML='<div class="actions"><label>知识点 <select id="wrongTopic"><option value="">全部</option>'+Object.entries(topics).map(([k,v])=>'<option value="'+k+'" '+(wrongFilter===k?'selected':'')+'>'+h(v)+'</option>').join('')+'</select></label><label class="resource-check"><input id="showG4Mastered" type="checkbox" '+(showMastered?'checked':'')+'>显示已掌握</label></div>'+ (filtered.map(x=>'<article class="mistake"><div class="topichead"><span class="tag '+(x.mastered?'':'danger')+'">'+(x.mastered?'已掌握':'待巩固')+'</span><small>'+h(x.source||topics[x.t])+' · 错 '+(x.attempts||1)+' 次</small></div><div class="question" style="white-space:pre-wrap">'+h(x.q)+'</div><p>错误选择：'+h(x.p??'未作答 / 未记录')+'<br>正确答案：'+h(x.a)+'</p><p class="muted">'+h(x.e||'')+'</p>'+(x.sourceUrl?'<p>'+link(x.sourceUrl,'查看原题所在试卷')+'</p>':'')+'<button class="primary" data-review-id="'+h(x.id)+'">重做原题 → 举一反三</button></article>').join('')||'<p>没有符合条件的错题。</p>');
  $('wrongTopic').onchange=e=>{wrongFilter=e.target.value;renderWrong();};$('showG4Mastered').onchange=e=>{showMastered=e.target.checked;renderWrong();};
 }
 $('mistakeList').onclick=e=>{const b=e.target.closest('[data-review-id]');if(b)beginReview(b.dataset.reviewId);};
@@ -184,7 +184,10 @@ function beginReview(id){
  if(pool.length<3){$('mistakePractice').textContent='该考点暂无足够的新题，请先查看对应视频。';return;}
  reviewRun={id,phase:q?'original':'variants',q,streak:0,seen:new Set(),pool,exact:exact.length>=3,family};
  $('mistakeList').innerHTML='';
- if(q)showReview(q);else chooseReview();
+ if(q)showReview(q);else if(x.sourceUrl){
+ $('mistakePractice').innerHTML='<div class="feedback"><h3>第一步 · 重做原题</h3><p>'+h(x.source)+' · '+h(x.q)+'</p><p>'+link(x.sourceUrl,'打开原题所在试卷')+'。先在原卷独立作答并核对，然后练同类新题。</p><button class="primary" id="externalRedo">原题已重做正确，开始举一反三</button><button id="g4ReviewExit">返回错题库</button></div>';
+ $('externalRedo').onclick=chooseReview;$('g4ReviewExit').onclick=renderWrong;
+ }else chooseReview();
 }
 function chooseReview(){
  let run=reviewRun;if(!run)return;
@@ -248,6 +251,30 @@ function drawDrillQuestion(){
  const ref=sourceFor(q);$('drillBox').innerHTML='<div class="eyebrow">'+h(r.family?familyById[r.family].title:topics[r.t])+' · 第 '+(r.n+1)+'/4题</div><div class="question" style="white-space:pre-wrap">'+h(q[2])+'</div><div class="options">'+q[3].map((o,i)=>'<button class="option" data-g4-drill-pick="'+i+'">'+h(o)+'</button>').join('')+'</div><div id="g4DrillFeedback"></div><button id="g4DrillExit">退出本组</button>'+(ref?'<p class="muted">参考课程：'+link(ref[1],ref[0])+'</p>':'');$('g4DrillExit').onclick=drawDrillIntro;
 }
 $('drillBox').addEventListener('click',e=>{const b=e.target.closest('[data-g4-drill-pick]'),r=activeDrill;if(!b||!r||r.locked)return;r.locked=true;const q=r.q,i=Number(b.dataset.g4DrillPick),ok=record(q,i);r.n++;r.c+=+ok;save();$('drillBox').querySelectorAll('[data-g4-drill-pick]').forEach((b,j)=>{b.disabled=true;if(j===q[4])b.classList.add('correct');else if(j===i)b.classList.add('wrong');});const end=r.n===4,pass=end&&r.c===4;$('g4DrillFeedback').innerHTML='<div class="feedback"><b>'+(ok?'答对了':'答错，已加入错题库')+'</b><p>'+h(q[5])+'</p>本组 '+r.c+'/'+r.n+'</div><button class="primary" id="g4DrillNext">'+(pass?'全对，返回专项':end?'再做一组':'下一题')+'</button>';$('g4DrillNext').onclick=()=>{if(pass){drawDrillIntro();return;}if(end){r.n=0;r.c=0;}drawDrillQuestion();};});
+const externalPapers={
+ '2026-06':'https://adacpp.com/practice/gesp-cpp-4ji-202606?mode=exam',
+ '2026-09':'https://adacpp.com/practice/gesp-cpp-4ji-202609?mode=exam'
+};
+function enhancePaperList(){
+ const cards=$('paperCards');if(!cards)return;
+ // Source links are intentionally external; no misleading claim of built-in automatic grading.
+ for(const art of cards.querySelectorAll('article')){
+  const date=Object.keys(externalPapers).find(d=>art.textContent.includes(d)||art.textContent.includes(d.slice(0,4)+'年'+Number(d.slice(5))+'月'));
+  if(!date||art.querySelector('[data-g4-external]'))continue;
+  const a=document.createElement('a');a.href=externalPapers[date];a.target='_blank';a.rel='noopener noreferrer';a.dataset.g4External=date;a.textContent='在线做题（外部平台）';art.querySelector('.actions')?.append(a);
+ }
+ if($('g4ExternalWrong'))return;
+ const card=document.createElement('div');card.id='g4ExternalWrong';card.className='card';
+ card.innerHTML='<h3>2026年6月 / 9月 · 外部真题错题登记</h3><p>先阅读官方原卷，或在外部平台限时练习。只登记实际做错的题；选择对应知识点后，系统自动加入错题库并提供举一反三。</p><div class="resource-filters"><label>试卷<select id="extPaper"><option value="2026-09">2026年9月</option><option value="2026-06">2026年6月</option></select></label><label>题型<select id="extType"><option>单选</option><option>判断</option></select></label><label>题号<input id="extNumber" type="number" min="1" max="15" value="1"></label><label>细分考点<select id="extFamily">'+families.map(f=>'<option value="'+h(f.id)+'">'+h(f.title)+'</option>').join('')+'</select></label><label>我的错误答案（可选）<input id="extPick" maxlength="80"></label><label>参照原卷核对后的正确答案（可选）<input id="extAnswer" maxlength="80"></label></div><button id="extAdd" class="primary">登记到错题库</button> <span id="extResult" role="status"></span>';
+ cards.before(card);$('extType').onchange=()=>{$('extNumber').max=$('extType').value==='判断'?10:15;};
+ $('extAdd').onclick=()=>{
+  const date=$('extPaper').value,type=$('extType').value,n=Number($('extNumber').value),f=familyById[$('extFamily').value];if(!externalPapers[date]||!f||!Number.isInteger(n)||n<1||n>(type==='判断'?10:15)){$('extResult').textContent='请检查题号范围。';return;}
+  const id='external-'+date+'-'+type+'-'+n,q=date+' 四级 '+type+'第'+n+'题';let x=state.wrong.find(w=>w.id===id);
+  const fields={q,p:$('extPick').value.trim()||null,a:$('extAnswer').value.trim()||'以原卷与公开解析核对为准',e:'外部真题登记；原题请点击试卷链接重做。',t:f.t,family:f.id,source:'GESP '+date+' · '+type+'第'+n+'题',sourceUrl:externalPapers[date],at:Date.now(),mastered:false};
+  if(x){Object.assign(x,fields,{attempts:(x.attempts||1)+1});}else state.wrong.unshift({id,...fields});
+  save();$('extResult').textContent='已登记：'+q+'。进入错题巩固即可继续练习。';
+ };
+}
 function openCollege(){switchView('college4');college.scrollIntoView({behavior:'smooth',block:'start'});}
 function renderGuide(){
  const pending=state.wrong.filter(x=>!x.mastered).length;const weak=Object.keys(topics).filter(t=>accuracy(t)!=null).sort((a,b)=>accuracy(a)-accuracy(b))[0];
@@ -262,6 +289,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   prev(v);
   if(v==='mistakes')renderWrong();
   if(v==='home')renderGuide();
+  if(v==='papers')enhancePaperList();
   if(v==='college4'){renderCollege();document.querySelectorAll('nav .tab').forEach(b=>{b.classList.toggle('active',b.dataset.group==='practice');b.setAttribute('aria-current',b.dataset.group==='practice'?'page':'false');});const sub=document.querySelector('.compact-subnav');if(sub)sub.innerHTML='<button data-section="drill">专项训练</button><button data-section="exam">综合模拟</button><button data-section="exercises">编程题库</button><button class="primary" data-section="college4">大学课程</button>'; }else if(['drill','exam','exercises','practice'].includes(v)){const sub=document.querySelector('.compact-subnav');if(sub&&!sub.querySelector('[data-section=college4]')){const b=document.createElement('button');b.dataset.section='college4';b.textContent='大学课程';sub.append(b);}}
   if(v==='pitfalls')renderPitfalls();
  };
@@ -273,7 +301,8 @@ document.addEventListener('DOMContentLoaded',()=>{
  $('examIntro').querySelector('.resource-entry')?.append(Object.assign(document.createElement('button'),{textContent:'大学课程专题题库',onclick:openCollege}));
  $('syllabus').querySelectorAll('[data-syllabus]').forEach(el=>{const unit=syllabusGroups.find(x=>x.id===el.dataset.syllabus);if(!unit)return;const box=el.closest('article')?.querySelector('.actions');if(box){const b=document.createElement('button');b.textContent='对应视频';b.onclick=()=>openTopicVideos(unit.topic);box.append(b);}});
  const existing=$('resourceMistakes');if(existing){const info=document.createElement('p');info.className='muted';info.textContent='已作答且题面完整、答案一致的真题错题自动进入上方统一错题库。未作答、需核对原卷的题继续保留在以下真题复盘记录。';existing.before(info);}
- importPaperMistakes();renderGuide();renderCollege();renderPitfalls();drawDrillIntro();updateDash();
+ importPaperMistakes();renderGuide();renderCollege();renderPitfalls();drawDrillIntro();enhancePaperList();updateDash();
+ const observer=new MutationObserver(()=>enhancePaperList());observer.observe($('papers'),{childList:true,subtree:true});
  // Import new paper submissions without requiring refresh.
  $('papers').addEventListener('click',()=>setTimeout(importPaperMistakes,0));
 });
