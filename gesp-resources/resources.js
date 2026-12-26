@@ -15,6 +15,9 @@ function link(url,label){return /^https:\/\//.test(url||'')?`<a href="${h(url)}"
 function inline(s){
  const tokens=[];const protect=html=>'\u0001'+(tokens.push(html)-1)+'\u0001';
  s=s.replace(/`([^`]+)`/g,(_,v)=>protect('<code>'+h(v)+'</code>'));
+ // Preserve the two published Luogu diagrams in level-four program statements, with a direct fallback link.
+ if(D.level===4)s=s.replace(/!\[([^\]]*)\]\((https:\/\/cdn\.luogu\.com\.cn\/upload\/image_hosting\/[A-Za-z0-9._-]+)\)/g,(_,alt,url)=>protect('<a href="'+h(url)+'" target="_blank" rel="noopener noreferrer"><img src="'+h(url)+'" alt="'+h(alt||'原题示意图')+'" loading="lazy" referrerpolicy="no-referrer" style="display:block;max-width:100%;height:auto;margin:10px auto;border-radius:6px"></a><small>'+link(url,'单独查看原题示意图')+'</small>'));
+
  s=s.replace(/\$([^$\n]+)\$/g,(_,v)=>{
   try{return protect(window.katex.renderToString(v,{throwOnError:false,trust:false,output:'mathml'}));}catch{return protect(h(v));}
  });
@@ -22,7 +25,7 @@ function inline(s){
  return s.replace(/\u0001(\d+)\u0001/g,(_,i)=>tokens[Number(i)]);
 }
 function markdown(s){
- return String(s||'').split(/```[^\n]*\n([\s\S]*?)```/g).map((part,i)=>i%2?'<pre><code>'+h(part)+'</code></pre>':part.split('\n').map(line=>/^#{1,4} /.test(line)?'<h4>'+inline(line.replace(/^#+ /,''))+'</h4>':inline(line.replace(/^> /,''))).join('<br>')).join('');
+ return String(s||'').split(/```[^\n]*\n([\s\S]*?)```/g).map((part,i)=>i%2?'<pre><code>'+h(part)+'</code></pre>':part.split('\n').filter(line=>D.level!==4||!/^\s*:::(?:align\{center\})?\s*$/.test(line)).map(line=>/^#{1,4} /.test(line)?'<h4>'+inline(line.replace(/^#+ /,''))+'</h4>':inline(line.replace(/^> /,''))).join('<br>')).join('');
 }
 function section(id,label){
  let el=$(id);
