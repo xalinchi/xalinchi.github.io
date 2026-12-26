@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GESP C++ 五级 · 学习与训练</title>
+<style>
+:root{color-scheme:dark;--bg:#081320;--line:#273c54;--a:#70ead2;--mut:#a6bbd0;--blue:#89bfff;--bad:#ffac9b}
+*{box-sizing:border-box}body{margin:0;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;color:#f0f6ff;background:radial-gradient(ellipse at 75% 0,#14314a,transparent 48%),var(--bg);min-height:100vh}header,main,footer{max-width:1176px;margin:auto;padding:24px 28px}header{padding-top:30px;padding-bottom:0}main{padding-top:20px}footer{font-size:13px;color:var(--mut);padding-top:6px}h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(22px,3vw,30px);letter-spacing:-.6px}h2{font-size:clamp(20px,3vw,25px)}h3{font-size:18px}p{max-width:76ch}small,.muted,summary{color:var(--mut);font-size:14px}a{color:var(--blue);text-underline-offset:4px}a:hover,summary:hover{color:var(--a)}button,select,input{font:inherit;color:inherit;padding:9px 15px;background:#152941;border:1px solid #34516d;border-radius:10px;cursor:pointer;font-size:15px;font-weight:600}button:hover{background:#203e58;border-color:#88caff}button:disabled{cursor:default;opacity:.6}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #ffcf73}button.on,.primary{color:#06272c;background:var(--a);border-color:var(--a)}.row,.split,nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.split{justify-content:space-between}.row+.row{margin-top:12px}nav{border-bottom:1px solid var(--line);gap:22px;margin-top:14px}nav button{background:none;border:0;border-bottom:3px solid transparent;color:var(--mut);padding:12px 3px;border-radius:0;font-size:16px}nav button.active{color:var(--a);border-color:var(--a)}.brand{display:flex;align-items:center;gap:14px}.brand h1{margin:0}.brand b{background:var(--a);color:#06202c;border-radius:13px;padding:6px 12px;font-size:21px;font-family:monospace}.grid,.duo,.three{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr));margin:16px 0}.duo{grid-template-columns:minmax(0,1.9fr) minmax(275px,1fr)}.three{grid-template-columns:repeat(3,1fr)}article,.hero{background:#101f32;border:1px solid var(--line);border-radius:17px;padding:22px;min-width:0;margin-bottom:14px}.grid>article,.duo>article,.three>article{margin:0}.hero{padding:30px;background:linear-gradient(120deg,#113d4a,#122b46);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:20px}.hero h2{font-size:clamp(23px,3vw,33px);line-height:1.35;margin:9px 0 10px}.hero p{color:#cfe4ed}.hero .row{margin-top:22px}.ring{flex-shrink:0;border-radius:50%;width:126px;aspect-ratio:1;background:conic-gradient(var(--a) var(--per),#38566a 0);display:grid;place-items:center}.ring div{border-radius:50%;width:108px;aspect-ratio:1;background:#132f45;display:grid;place-content:center;text-align:center}.ring b{font-size:28px}.k,.good{color:var(--a)}.k{font-size:13px;font-weight:750;letter-spacing:1.1px}.bad{color:var(--bad)}.tag{display:inline-block;background:#203854;color:#b8d8ff;border-radius:7px;padding:2px 9px;font-size:13px}.big{font-size:28px;font-weight:750;display:block}.bar{background:#263d54;border-radius:10px;height:7px;margin:12px 0 16px;overflow:hidden}.bar i{display:block;height:100%;background:var(--a);border-radius:8px}.pet{font-size:52px;line-height:1.2}.list{display:flex;flex-direction:column;gap:9px}.list button{text-align:left}.item{padding:14px 0;border-top:1px solid var(--line)}.item:last-child{padding-bottom:0}.item small{display:block}.q{white-space:pre-wrap;overflow-wrap:anywhere;font-size:18px;margin:15px 0 22px}pre{overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;padding:18px;border-radius:12px;background:#081623;color:#b8e7ff;font:15px/1.75 Consolas,monospace}.option{display:flex;gap:14px;align-items:baseline;width:100%;text-align:left;font-size:16px;padding:13px;margin:9px 0;overflow-wrap:anywhere}.option b{font-family:monospace}.right,.feedback{border:1px solid #308878;background:#103534;color:#bcffeb}.wrong{background:#442938;color:#ffcdc2;border:1px solid #b86164}.feedback{border-radius:10px;padding:15px;margin:16px 0}.numbers{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.numbers button{padding:7px 2px}.done{border-color:var(--a);color:var(--a)}.compact button{padding:6px 11px}.sheet{max-height:72vh;overflow:auto;padding-right:8px}.sheet .item{padding:9px 0}.sheet .row{gap:6px}.sheet button{min-width:40px}iframe{width:100%;height:72vh;border:none;border-radius:10px;background:#fff}details{margin:10px 0}summary{cursor:pointer}input{width:145px;max-width:100%;cursor:text}.wide{width:100%;margin:8px 0}.lesson h3{margin-top:18px}.lesson p{color:#d5e5f6}.tabbar{margin-bottom:18px}.metric{display:flex;justify-content:space-between;align-items:center}.metric strong{font-size:24px}.label{color:#9ebad2;font-size:13px}.paperlinks{display:flex;flex-wrap:wrap;gap:14px}.tip{border-left:3px solid #e8bd76;padding:8px 14px;margin:15px 0;color:#f0d4a2;background:#292b32}.step{min-height:120px}.step .k{margin-bottom:6px}#notice{background:#694129;text-align:center}.smallBtn{font-size:13px;padding:6px 10px}
+@media(max-width:840px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.duo{grid-template-columns:1fr}.sheet{max-height:none}iframe{height:55vh}.ring{width:110px}.ring div{width:94px}nav{gap:12px}.list.topics{display:grid;grid-template-columns:1fr 1fr}.list.topics button{font-size:14px;padding:8px}}
+@media(max-width:620px){header,main,footer{padding:16px 14px}header{padding-bottom:0}.brand{gap:8px}.brand b{font-size:16px;padding:5px 7px}nav{display:grid;grid-template-columns:repeat(3,1fr);gap:0}nav button{padding:8px 0;font-size:15px}.grid{grid-template-columns:1fr}.hero,article{padding:16px}.three{gap:6px}.three article{padding:9px}.three small{font-size:12px}.ring{display:none}.metric{display:block}.row,.split{gap:8px}.pet{font-size:38px}.q{font-size:17px}.big{font-size:22px}button,select{font-size:14px;padding:9px 11px}.duo{margin:10px 0}.item{overflow-wrap:anywhere}h1{font-size:20px}.toplinks{font-size:13px}.sheet .row{gap:4px}}
+ :root{--cols:280px minmax(0,1fr)}@media(max-width:840px){:root{--cols:1fr}}@media(max-width:620px){.metric strong{white-space:nowrap;font-size:clamp(14px,4.3vw,21px);letter-spacing:-.45px}.metric small{display:block;margin-bottom:5px}.three article{padding:11px 7px;text-align:center}}
+</style></head><body><div id="notice" role="alert"></div>
+<header><div class="split"><div class="brand"><b>C++</b><h1>GESP 五级学习系统</h1></div><div class="row toplinks"><a href="../gesp4/">返回四级</a><button class="smallBtn" id="buddy" onclick="go('pet')"></button></div></div><nav aria-label="主导航"></nav></header><main></main><footer>学习记录保存在当前浏览器 · 五级独立计分 · 同一浏览器共享二至五级的宠物食物与成长值</footer>
+<script>
+'use strict';
+const L=[["初等数论","从余数、约数和奇偶性入手，找出整数之间的关系。","把 72 写成 2³ × 3²。约数可以取 0～3 个 2 和 0～2 个 3，组合起来有 4 × 3 = 12 种。两个乘数都是奇数，积才是奇数。","同余只要求余数相同。17 和 5 除以 6 都余 5，它们的差一定能被 6 整除。C++ 的负数取余可能为负。","// m 为正整数，转为 [0,m) 内的余数\nlong long r = x % m;\nif (r < 0) r += m;","BV1Q4PNeeEkA","最大公约数和最小公倍数"],["高精度运算","用数组保存十进制数，逐位模拟加、减、乘、除。","计算 998 + 7，个位 15 写 5 进 1，十位和百位都得到 10，还要补上最后的 1。减法不够就向高位借 1。乘法中第 i 位与第 j 位的积先累加到第 i+j 位，再统一进位。","数组按低位在前存储时，加减从下标 0 开始，除以小整数时从最高位开始。输出零时至少保留一位。","// a、b 低位在前；c 初始为空\nint carry = 0;\nfor (size_t i=0; i<a.size() || i<b.size() || carry; ++i) {\n    int s = carry;\n    if (i<a.size()) s += a[i];\n    if (i<b.size()) s += b[i];\n    c.push_back(s%10);\n    carry = s/10;\n}","BV1Ne411v78Z","竖式模拟与大数加法"],["链表","用指针建表，练习遍历、插入、删除和反转。","在 A 和 B 之间插入 X，先让 X 指向 B，再让 A 指向 X。删除 X 时先把 A 接回 B，再释放 X。双向链表还要修复后继的 prev。","循环链表的尾结点指回起点。遍历一圈要判断是否回到起点。反转普通单链表时，先保存后继再改指针。","// 反转以 nullptr 结尾的单链表\nNode *prev = nullptr;\nwhile (head) {\n    Node *next = head->next;\n    head->next = prev;\n    prev = head;\n    head = next;\n}\nhead = prev;","BV1vmdGBNEZS","单链表的增删与查找"],["辗转相除与筛法","求最大公约数，批量找素数，用质因数分解解决计数问题。","gcd(42,18) = gcd(18,6) = gcd(6,0) = 6。枚举素数时，埃氏筛从 p² 开始划去倍数。线性筛只让最小质因子筛掉每个合数。","1 既不是素数也不是合数。分解时反复除尽每个质因子，循环结束后若还剩大于 1 的数，它也是一个质因子。","// 标记 2 到 n 中的合数，n 为正整数\nvector<bool> composite(n+1);\nfor (int p=2; p<=n/p; ++p)\n    if (!composite[p])\n        for (long long j=1LL*p*p; j<=n; j+=p)\n            composite[j]=true;","BV1WxqSBuEL7","线性筛的实现"],["复杂度分析","给定数据规模，估算循环次数和额外空间。","外层遍历 n 次，内层每次从 1 翻倍到 n，内层执行约 log₂ n 次，合计 Θ(n log n)。若内层从 1 数到 i，合计 n(n+1)/2 次。","相邻两段循环的次数相加。嵌套循环要看每轮的实际范围。空间复杂度还要考虑同时保留了多少层递归调用。","// n 为正 int，统计能翻倍到的数\nint cnt = 0;\nfor (long long i=1; i<=n; i*=2) ++cnt;\n// n=10 时，i 取 1、2、4、8","BV1Cv41147sJ","时间与空间复杂度"],["二分查找与答案","找有序数组的边界，或把最优化问题改写为可行性判断。","在 [1,3,3,7] 中找第一个 ≥3 的下标。遇到 3 时先保留它，再尝试更靠左的位置。若求最小可行载重，载重增加只会让运输更容易，同样可找第一个可行值。","先写明区间。左闭右开 [l,r) 允许答案等于 n，此时不能读 a[n]。找严格大于 x 时，遇到相等也要向右。","// a 升序，n 为元素个数\nint l=0, r=n;\nwhile (l<r) {\n    int mid=l+(r-l)/2;\n    if (a[mid]<x) l=mid+1;\n    else r=mid;\n}\n// l 为第一个 >= x 的位置，找不到时为 n","BV19m411S723","折半查找"],["递归与优化","确定递归出口，追踪调用和返回，估算栈深度。","求 305 的数位和。先留下 5，再递归处理 30 和 3，最后到 0。返回时逐层相加得到 8。若相同子问题重复出现，可以保存已经算过的结果。","调用总次数和同时在栈上的层数不同。朴素斐波那契递归会重复求值，记忆化可把不同的子问题数降到线性级。","// n 是非负整数\nint digitSum(int n) {\n    if (n==0) return 0;\n    return n%10 + digitSum(n/10);\n}","BV1Jy4y1B77v","递归思想与递归函数"],["贪心算法","选出当前最合适的一步，再证明它能保留一个最优解。","一间教室安排最多场活动。先选结束最早的一场，把某个最优方案的首场替换成它，不影响后面的活动。剩余问题仍然是同样的活动选择问题。","不能只凭样例认定策略正确。面值 1、3、4 凑 6，先取 4 需要三枚，而 3+3 只要两枚。","// 每个 pair 依次存结束、开始时间，时间非负\nsort(events.begin(), events.end());\nint last=0, count=0;\nfor (auto e : events) {\n    if (e.second>=last) {\n        last=e.first;\n        ++count;\n    }\n}","BV1GF4m1c7Wm","活动安排问题"],["分治与排序","拆分问题、分别求解、合并结果，比较归并和快速排序。","归并排序先分成两半，分别排好再合并。快速排序先选枢轴并划分，再处理两边。归并每层总工作量为线性级，层数约为 log₂ n。","归并遇到相等值先取左边可保持稳定。快速排序若总取到最小值，子问题每次只缩小 1，最坏达到平方级。","// 两个升序区间 [l,m) 和 [m,r)，tmp 已分配\nint i=l,j=m,k=l;\nwhile (i<m && j<r)\n    tmp[k++]=(a[i]<=a[j] ? a[i++] : a[j++]);\nwhile (i<m) tmp[k++]=a[i++];\nwhile (j<r) tmp[k++]=a[j++];\nfor (int p=l; p<r; ++p) a[p]=tmp[p];","BV1em1oYTEFf","归并过程与稳定性"]],P=[["2023-09","1782655722979360","ADCCABACCDBCBAC√×××√√×√√√","0001770990599930046385940",[["B3871","因数分解"],["B3872","巧夺大奖"]],"10105"],["2023-12","1599969567965216","CCDABACBDBDBBCB√××√√√×√√√","0959340586230699078453015",[["B3929","小杨的幸运数"],["B3930","烹饪问题"]],"10119"],["2024-03","1602047172411424","BAABCCADBCABBAA√×√×√√××√√","4873472644499734568994837",[["B3968","成绩排序"],["B3969","B-smooth 数"]],"10134"],["2024-06","1621071558082592","CBBCCDADDACACDC√×√×√√×√√×","7863444599529773334489593",[["P10719","黑白格"],["P10720","小杨的幸运数字"]],"10147"],["2024-09","1633836261703712","CDCCCACACBBACCC√√××××√√√×","3374444799896273448959670",[["B4050","挑战怪物"],["B4051","小杨的武器"]],"10166"],["2024-12","1733577765027904","CCADCDBAABCBADB×√××√××√√√","3333444499768923448799667",[["B4070","奇妙数字"],["B4071","武器强化"]],"10178"],["2025-03","1684804529553440","AABBDCADABCAADB√×√×√×√××√","3334447599668923348799689",[["P11960","平均分配"],["P11961","原根判断"]],"10200"],["2025-06","1749477555699744","CCDACDDBCDADADA√√××√√√××√","3334444479668924149968974",[["P13013","奖品兑换"],["P13014","最大公因数"]],"10217"],["2025-09","1704013600915488","BCABBDABBCDDBBA√××√√√××√×","3331444749998921173649778",[["P14073","数字选取"],["P14074","有趣的数字和"]],"10229"],["2025-12","1727912539586592","CBCDDBABCCAAAAB×√√×√√√×√×","3331444999667823134698778",[["P14917","数字移动"],["P14918","相等序列"]],"10242"],["2026-03","1734457367199776","DCBACCBADABBCBB√√×√×√√×××","3334447666999823695945847",[["P15798","有限不循环小数"],["P15799","找数"]],"10269"],["2026-06","1753295343321120","BCABABCCCBBBACA√×√√√×××√×","3334447466998823349983549",[["P17010","排排坐"],["P17011","晚宴"]],"10284"],["2026-09","1767258833551392","ACBCDBADCBDADCC√×√√×√×√××","3334144766998823344569982",[["P17455","哥德巴赫猜想"],["P17456","饮品调制"]],"10300"]];
+const petData={bird:{name:'小飞羽',food:'🌾',stages:[{xp:0,e:'🥚',n:'暖暖鸟蛋'},{xp:5,e:'🐣',n:'破壳萌鸟'},{xp:12,e:'🐤🌱',n:'蹦跳幼鸟'},{xp:22,e:'🐥🪶',n:'练翼学徒'},{xp:35,e:'🐦🌿',n:'林间小鸟'},{xp:50,e:'🐦💨',n:'蓝天飞手'},{xp:70,e:'🕊️☁️',n:'云端巡航员'},{xp:95,e:'🦅⭐',n:'少年雄鹰'},{xp:125,e:'🦅🏅',n:'高空领航员'},{xp:160,e:'🦅👑',n:'苍穹鹰王'}]},turtle:{name:'小慢慢',food:'🥬',stages:[{xp:0,e:'🥚',n:'神秘龟蛋'},{xp:5,e:'🐢',n:'破壳小龟'},{xp:12,e:'🐢🌱',n:'嫩叶学徒'},{xp:22,e:'🐢💧',n:'池塘漫步者'},{xp:35,e:'🐢🛡️',n:'稳稳小勇士'},{xp:50,e:'🐢🏕️',n:'绿洲旅行家'},{xp:70,e:'🐢🧭',n:'河谷探险家'},{xp:95,e:'🐢📚',n:'智慧守护者'},{xp:125,e:'🐢🎓',n:'百岁小长老'},{xp:160,e:'🐢👑',n:'千年神龟'}]}};
+function build(){
+const bank={}
+for(let v=0;v<5;v++){
+ let n=v+3,k=v+2,b=v%2===0,t=1,f=0
+ function add(q,a,e,opts){
+ let id=`${t}.${++f}.${v}`,o=opts||['√','×'],i=opts?o.indexOf(String(a)):a?0:1
+ if(i<0||new Set(o).size!==o.length)throw Error(id)
+ bank[id]={id,t,f,v,q,o,i,e}
+ }
+ function num(q,a,e,delta=1){
+ let o=[a,a+delta,a+(a>=delta?-delta:3*delta),a+2*delta].map(String)
+ let r=(t*3+v*7+f*5+2*v*f)%4
+ add(q,a,e,o.slice(r).concat(o.slice(0,r)))
+ }
+ function mc(q,a,o,e){let r=(t+v+f)%4;add(q,a,e,o.slice(r).concat(o.slice(0,r)))}
+ function tf(q,a,e){add(q,a,e)}
+ num(`两个正整数分别是 ${n*4} 和 ${n*7}，它们的最小公倍数是多少？`,28*n,`4 和 7 互质，最大公约数是 ${n}。两数之积除以 ${n} 得 ${28*n}。`,n)
+ num(`已知 x 除以 ${n+4} 余 ${n}，那么 3x + 2 除以 ${n+4} 余几？`,(3*n+2)%(n+4),`用 ${n} 替代 x，算得 ${3*n+2}，再除以 ${n+4} 取余。`)
+ num(`正整数 ${2**k*9} 有多少个不同的正约数？`,(k+1)*3,`分解为 2^${k} × 3²。两个指数可分别取 ${k+1} 和 3 种值。`,3)
+ num(`从 1 到 ${n*12+3}，能被 3 或 4 整除的整数有多少个？`,6*n+1,`3 的倍数有 ${4*n+1} 个，4 的倍数有 ${3*n} 个，减去重复的 ${n} 个 12 的倍数。`,n)
+ tf(`连续 ${n} 个奇数的和一定是奇数。`,!!(n%2),'两奇数相加是偶数。奇数的个数为奇数时，总和才是奇数。')
+ tf(`C++ 中，${-n*5-1} % 5 的结果为 ${b?4:-1}。`,!b,'整数除法向零截断，非零余数与被除数同号，结果为 -1。')
+ tf(`若 a、b 除以 ${n} 余数相同，则 a + ${b?n:n+1} 与 b 除以 ${n} 余数仍相同。`,b,`加上 ${n} 的整数倍不会改变余数，多加 1 则会改变余数。`)
+ t++;f=0
+ num(`十进制逐位相加。当前位为 ${n} 和 8，低位还进了 1。当前位应写几？`,n-1,`总和 ${n+9}，个位写 ${n-1}，向高位进 1。`)
+ num(`用数组计算 ${10**n} − 1，有多少个原本为 0 的数位需要借位？`,n,`1 后有 ${n} 个零，借位逐级传递，结果是 ${n} 个 9。`)
+ num(`低位在前，数组下标从 0 开始。a[${n}] 与 b[${k}] 相乘，未进位前的积应累加到 c 的哪个下标？`,n+k,`10^${n} × 10^${k} = 10^${n+k}，下标相加。`)
+ num(`竖式除法的除数是 9，上一步余数为 ${k}，接下来带下数字 5。新的商位是几？`,Math.floor((k*10+5)/9),`将余数乘 10 再加 5 得 ${k*10+5}，整除 9 即可。`)
+ tf(`两个 ${n} 位正整数相加，预留 ${n+(b?0:1)} 个十进制数位一定够用。`,!b,`最高位还可能进 1，例如 ${10**n-1}+1 需要 ${n+1} 位。`)
+ tf(`把 ${n*100+21} 存成低位在前的十进制数组，a[0] 应为 ${b?1:n}。`,b,'下标 0 保存个位，即 1。')
+ tf(`计算 ${n*100+34} ÷ 7 的竖式长除法时，应从${b?'个':'百'}位向另一端处理。`,!b,'长除法从最高位开始，把上一轮余数带到下一位。')
+ t++;f=0
+ num(`单链表从 1 编号，只有头指针，无哨兵。走到第 ${n+2} 个结点需要沿 next 移动几次？`,n+1,'起点已在第一个结点，目标序号减 1 就是移动次数。')
+ num(`从空链表开始，按 1 到 ${n+1} 的顺序逐个头插。最终从表头数第 3 个值是多少？`,n-1,`头插使顺序反转，前三个值依次是 ${n+1}、${n}、${n-1}。`)
+ num(`单向循环链表为 1 → 2 → … → ${n} → 1。从 1 出发沿 next 走 ${n*2+1} 步，停在哪个编号？`,2,`每 ${n} 步回到起点，两圈后再走一步到 2。`)
+ mc(`非空单链表有 ${n} 个结点，p 指向第 ${n-1} 个。把新结点 s 插到 p 后，哪组操作正确？`,'s->next=p->next; p->next=s;',['p->next=s; s->next=p->next;','s->next=p->next; p->next=s;','s->next=p; p->next=s;','p=s; s->next=nullptr;'],'先保存原后继，再让 p 指向 s。若先覆盖 p->next，可能让 s 指向自己。')
+ tf(`有 ${n} 个结点的双向非循环链表中，删除第 2 个结点，只要修改前驱的 next 就能保持双向链接正确。`,false,'还需要让后继的 prev 指回前驱，之后才能释放该结点。')
+ tf(`一个有 ${n} 个结点的普通单链表反转后，原来第 2 个结点排在第 ${b?n-1:n} 位。`,b,`反转前后序号之和为 ${n+1}。`)
+ tf(`从 ${n*2} 个结点的单链表首结点出发，快指针走两步、慢指针走一步，快指针刚好到空指针时，慢指针位于第 ${b?n:n+1} 个结点。`,!b,`慢指针共走 ${n} 步，从第 1 个走到第 ${n+1} 个。`)
+ t++;f=0
+ num(`执行 gcd(${n*13}, ${n*5})。第一次把 (a,b) 更新为 (b,a%b) 后，新的 b 是多少？`,n*3,`${n*13} = 2 × ${n*5} + ${n*3}，余数成为新的 b。`,n)
+ let p=[3,5,7,11,13][v]
+ num(`优化的埃氏筛处理质数 ${p}，跳过已由更小素因子覆盖的开头部分。从哪个数开始标记倍数？`,p*p,`在 ${p}² 之前的合数倍数都含更小质因子。`,p)
+ num(`在线性筛中，合数 ${p*17} 应由哪个最小质因子筛掉？`,p,`${p*17} = ${p} × 17。线性筛只保留最小质因子对应的那次标记。`)
+ num(`把 ${2**n*15} 分解成质数的乘积，重复因子也计数，共有多少个质因子？`,n+2,`共有 ${n} 个 2、一个 3 和一个 5。`)
+ tf(`判断 ${p*p} 是否为素数时，只检查 2 ≤ d < ${p} 就能找到它的一个因子。`,false,`它的最小质因子恰好是 ${p}，试除不能漏掉平方根。`)
+ tf(`gcd(${n*5}, ${n*3}) 与 gcd(${n*3}, ${b?n*2:n*3}) 相等。`,b,`首组最大公约数为 ${n}。用余数替换时应得到 (${n*3}, ${n*2})。`)
+ tf(`把 ${p*2} 反复除以 2 直到不能整除，剩下的 ${p} ${b?'可以忽略':'仍应计入质因数分解'}。`,!b,`${p} 是剩下的质因子，不能遗漏。`)
+ t++;f=0
+ num(`下面代码执行了多少次 ++cnt？\nfor (int i=1; i<=${2**n}; i*=2) ++cnt;`,n+1,`i 从 2⁰ 取到 2^${n}，共 ${n+1} 项。`)
+ num(`cnt 初值为 0，最终值是多少？\nfor(int i=1;i<=${n};++i)\n    for(int j=0;j<i;++j) ++cnt;`,n*(n+1)/2,`每轮分别执行 1 到 ${n} 次，用等差数列求和。`,n)
+ num(`n = ${2**n}，外层恰执行 n 次，每轮内层恰执行 log₂ n 次。内层主体累计执行几次？`,n*2**n,`log₂ ${2**n} = ${n}，相乘得到 ${n*2**n}。`,2**n)
+ mc(`以下表达式表示执行次数，最紧的渐进量级是哪一个？\n${n}n² + ${n+4}n + 100`,'Θ(n²)',['Θ(n)','Θ(n²)','Θ(log n)','Θ(n³)'],'当 n 足够大，最高次项主导增长速度，常系数不改变阶。')
+ tf(`先循环 n 次，再独立循环 ${n}n 次，每次操作耗时固定。总时间是 Θ(n²)。`,false,`顺序执行应相加，共 ${n+1}n 次，仍为线性。`)
+ tf(`某算法只额外使用 ${n} 个 int 变量，无递归。额外空间为 Θ(${b?'1':'n'})，其中 n 表示输入规模。`,b,'变量个数与输入规模无关，额外空间为常数级。')
+ tf(`从 ${2**n+1} 开始反复整除 2，直到等于 0，需要 ${b?n:n+1} 次除法。`,!b,`第一次除完为 ${2**(n-1)}，之后还需要 ${n} 次。`)
+ t++;f=0
+ let arr=[1,...Array(k).fill(n),n+3,n+6]
+ num(`下标从 0 开始。在 [${arr}] 中，第一个严格大于 ${n} 的位置是？`,k+1,`先越过 1 和 ${k} 个 ${n}，所以位置为 ${k+1}。`)
+ num(`在升序数组 [${arr}] 中找最后一个 ≤ ${n} 的下标（从 0 开始）。`,k,`第一个大于目标值的下标是 ${k+1}，退一位即可。`)
+ num(`一根长 ${n*5+2} 的绳子，要剪出至少 5 段等长的正整数长度绳子，允许剩余。最大段长是多少？`,n,`长度为 ${n} 时可得 5 段，增加 1 后总长度不够。段数随段长增加而不增。`)
+ mc(`查找第一个 ≥ ${n} 的下标，区间为 [l,r)，mid 向下取整。若 a[mid] == ${n}，应如何更新？`,'r = mid',['l = mid','r = mid','l = mid + 1','r = mid - 1'],'mid 仍可能是答案，要把它保留为右边界，继续查左半段。')
+ tf(`在下标从 0 开始的 [${arr}] 中，查找第一个 ≥ ${n+7} 的下标，约定找不到时返回数组长度。返回 ${b?arr.length:arr.length-1}。`,b,`所有元素都小于目标，返回长度 ${arr.length}，不能访问该位置。`)
+ tf(`区间只剩 [${n}, ${n+1})，mid 向下取整。若执行 l = mid，区间一定缩小。`,false,`mid 等于 ${n}，与原 l 相同，可能死循环。`)
+ tf(`要找满足 x² ≥ ${n*n-1} 的最小非负整数 x，可以二分，且答案为 ${b?n-1:n}。`,!b,`非负整数的平方单调递增。${n-1}² 不够，${n}² 满足。`)
+ t++;f=0
+ num(`调用 f(${n}) 的返回值是多少？\nint f(int x){ return x==0 ? 0 : x+f(x-1); }`,n*(n+1)/2,`从 ${n} 加到 1，f(0) 返回 0。`,n)
+ num(`调用 f(${2**n}) 时，包含初始调用和出口，最多同时有几层 f？忽略编译优化。\nint f(int x){return x==1 ? 0 : 1+f(x/2);}`,n+1,`除以 2 共 ${n} 次，还要计入初始的一层。`)
+ num(`给定 F(0)=0，F(1)=1，F(i)=F(i-1)+F(i-2)。F(${n+1}) 是多少？`,[3,5,8,13,21][v],'从下标 0 开始写表，依次是 0、1、1、2、3、5、8、13、21。')
+ num(`调用 f(${n*100+29}) 返回多少？\nint f(int x){return x ? x%10+f(x/10) : 0;}`,n+11,`每次取出个位并去掉它，最终得到 9 + 2 + ${n}。`)
+ tf(`执行 f(${n}) 会先输出 1。\nvoid f(int x){if(!x)return; ${b?'f(x-1); cout<<x;':'cout<<x; f(x-1);'}}`,b,'输出放在递归之后，最内层先打印 1。放在之前则从输入值开始打印。')
+ tf(`有 ${n} 个圆盘的标准三柱汉诺塔问题，最少移动 ${2**n-(b?0:1)} 次。`,!b,`先移走上面的盘、移动底盘、移回上面的盘，T(n)=2T(n−1)+1，答案为 ${2**n-1}。`)
+ tf(`用数组缓存 F(0) 至 F(${n+4})，包含两端，共需 ${b?n+5:n+4} 个位置。`,b,`从 0 开始编号，所需位置数等于最大下标加 1。`)
+ t++;f=0
+ num(`可选活动为 [0,${n})、[1,${n+3})、[${n},${n+1})、[${n+1},${n+3})。首尾相接允许，最多选几场？`,3,'按结束时间从早到晚选，第一、三、四场正好接上。第二场与其他三场均冲突。')
+ num(`硬币面值 1、${n}、${n+1}，数量不限。凑出 ${2*n}，每次拿不超过剩余金额的最大面值，需要几枚？`,n,`先拿 ${n+1}，只剩 ${n-1}，只能用 1 补齐。最优解其实只要两枚 ${n}。`)
+ num(`限重 ${n+6}，每船最多两人。体重分别为 1、2、${n+4}、${n+5}、${n+6}。最少需要几条船？`,3,`最重者单独坐。1 配 ${n+5}，2 配 ${n+4}。5 人至少要 3 条船，已达到下界。`)
+ num(`同一台机器处理耗时 ${n+3}、1、${n} 的三项任务。全部同时到达，按最短任务优先，总等待时间是多少？`,n+2,`等待时间依次为 0、1、1+${n}。等待时间不包括自身的执行时间。`)
+ tf(`活动 [0,${2*n})、[1,${n})、[${n},${2*n}) 中，优先选择开始最早的活动可以安排最多场。`,false,'选第一场只能安排一场。第二、三场可以首尾相接。')
+ tf(`商品价格为 2、${n}、${n+2}，预算 ${n+2}，每件只能买一次。只追求件数时，最多能买 ${b?2:1} 件。`,b,`买最便宜的两件共需 ${n+2}，预算刚好用完。`)
+ tf(`面值为 1、${n}、${n+1} 的硬币数量不限，凑 ${2*n} 时，按面值从大到小尽量选能得到最少枚数。`,false,`取两个 ${n} 就够。贪心会选 ${n+1} 和 ${n-1} 个 1。`)
+ t++;f=0
+ num(`标准二路归并排序把 ${n+2} 个元素拆到每段一个，再逐对合并，总共合并几次？`,n+1,'每次合并使有序段数减少 1，从初始段数减到 1。')
+ num(`将长度分别为 ${n} 和 ${n+1} 的两个升序段常规合并，最多比较几次元素大小？`,2*n,`最坏时直到剩最后一个元素才有一段耗尽，最多为 ${n} + ${n+1} − 1 次。`)
+ num(`对 ${n} 个互异的升序元素快排。每次选首元素为枢轴，其余每个元素与它比较一次。总比较次数是多少？`,n*(n-1)/2,`每次只排定最小元素。比较次数为 ${n-1} + … + 1。`)
+ num(`对 ${2**n} 个元素归并排序，每次对半分，从单元素到整个数组共几层合并？`,n,`每合并一层，段长翻倍。2 的 ${n} 次方等于 ${2**n}。`)
+ tf(`按键值升序合并。相等时先取${b?'左':'右'}段元素，能保持左段 ${n}号与右段 ${n+1}号这两个同键元素原有的先后顺序。`,b,'原数组中左段整体在右段之前，键相同时左侧应优先。')
+ tf(`在 [${n},1,2] 中选 ${n} 为枢轴，按严格小于枢轴的元素放左边划分，左边有 ${b?1:2} 个元素。`,!b,'1 和 2 都小于枢轴，因此左侧有两个元素。')
+ tf(`归并排序划分闭区间 [0,${n}]，mid=${Math.floor(n/2)}，左区间 [0,mid]，右区间应从 ${Math.floor(n/2)+(b?1:0)} 开始。`,b,'左边已包含 mid，右边必须从 mid+1 开始，避免重复。')
+}
+return bank
+}
+
+const B=build(),all=Object.values(B),$=s=>document.querySelector(s),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const K='gesp5StudyV1',W='gespSharedPetV1'
+function read(k){try{let x=JSON.parse(localStorage.getItem(k));return x&&typeof x==='object'&&!Array.isArray(x)?x:{}}catch{return {}}}
+function write(k,x){try{localStorage.setItem(k,JSON.stringify(x))}catch{$('#notice').textContent='当前浏览器无法保存进度，请检查存储权限。'}}
+let old=read('gesp4State'),s={stats:{},wrong:{},history:[],done:{},videos:{},code:{},papers:{},reward:{},pet:old.activePet==='turtle'?'turtle':'bird',names:{bird:'小飞羽',turtle:'小慢慢',...old.petNames},...read(K)}
+const num=x=>Math.max(0,+x||0)
+function wallet(){let w=read(W);w.migrated??={};for(let f of ['food','birdXp','turtleXp'])w[f]=num(w[f])
+for(let k of ['gesp2State','gesp3State','gesp4State','gesp4-pet'])if(!w.migrated[k]){let x=read(k);if(!Object.keys(x).length)continue;w.food+=num(x.food);w.birdXp+=num(x.birdXp??x.petXp);w.turtleXp+=num(x.turtleXp??x.xp);w.migrated[k]=true}
+return w}
+let save=()=>write(K,s)
+function reward(id){if(!s.reward[id]){let w=wallet();w.food++;write(W,w);s.reward[id]=1;return true}return false}
+let nav=['学习首页','知识学习','刷题训练','历年真题','错题巩固','学习报告'],view=0,lesson=1,filter=0,paper=12,task=null,idx=0,shown=false,recap=null
+const title=t=>t?L[t-1][0]:'基础知识',btn=(label,action,cls='')=>`<button class="${cls}" onclick="${action}">${label}</button>`,link=(label,url)=>`<a target="_blank" rel="noopener noreferrer" href="${url}">${label} ↗</a>`,bar=p=>`<div class="bar"><i style="width:${p}%"></i></div>`,join=a=>a.join(''),percent=(n,d)=>d?Math.round(n*100/d)+'%':'未练习',pad=n=>String(n).padStart(2,'0'),count=o=>Object.values(o).filter(Boolean).length
+function stat(t){let a=Object.keys(s.stats).filter(id=>B[id]&&(!t||B[id].t===t)),n=0,c=0;for(let id of a){n+=s.stats[id][0];c+=s.stats[id][1]}return {n,c,size:a.length,rate:percent(c,n)}}
+function order(){return L.map((_,i)=>i+1).sort((a,b)=>{let score=t=>{let {n,c}=stat(t);return n?c/n+.001*Math.min(n,35):s.done[t] ? .785 : .78};return score(a)-score(b)})}
+function topicBtn(t){return btn('学习专题',`learn(${t})`)+btn('专项练习',`drill(${t})`,'primary')}
+function petCard(full=false){
+let w=wallet(),p=s.pet,x=w[p+'Xp'],st=petData[p].stages,lv=st.filter(z=>z.xp<=x).length,now=st[lv-1],next=st[lv]
+return `<article><div class="split"><h3>成长伙伴</h3><span class="tag">食物 × ${w.food}</span></div><div class="row"><div class="pet">${now.e}</div><div><b>${esc(s.names[p])} · Lv.${lv}</b><small style="display:block">${now.n} · 成长值 ${x}</small></div></div>${bar(next?(x-now.xp)/(next.xp-now.xp)*100:100)}<div class="row">${btn('喂食 −1','feed()','primary')}${btn(full?'切换伙伴':'我的伙伴',full?'changePet()':"go('pet')")}</div><small id="petmsg">${next?`再喂 ${next.xp-x} 次就能升级`:'已达到最高等级'}</small>${full?`<p>每道原创题、每个真题题号首次答对，奖励 1 份食物。喂食后成长值加 1。</p><div class="row"><input id="nickname" aria-label="宠物名字" maxlength="8" value="${esc(s.names[p])}">${btn('保存昵称','renamePet()')}</div>`:''}</article>`}
+function feed(){let w=wallet();if(!w.food){$('#petmsg').textContent='先答对一道新题，给伙伴赚一份食物吧。';return}w.food--;w[s.pet+'Xp']++;write(W,w);render()}
+function changePet(){s.pet=s.pet==='bird'?'turtle':'bird';save();render()}
+function renamePet(){let x=$('#nickname').value.trim();if(x){s.names[s.pet]=x;save();render()}}
+function home(){
+let t=order()[0],z=stat(),has=s.mock,wrong=count(s.wrong),action=has?"go('exam')":wrong?'go(4)':`drill(${t})`
+return `<section class="duo"><div class="hero" style="margin:0"><div><div class="k">今日学习建议　/　${has?'模拟进行中':wrong?'复习优先':'专题 '+pad(t)}</div><h2>${has?'继续上次模拟':wrong?`巩固 ${wrong} 道错题`:title(t)}</h2><p>${has?'继续完成 15 道单选和 10 道判断，交卷后查看解析。':wrong?'先独立重做，再用同一个考点的变式题检查理解。':L[t-1][1]}</p><div class="row">${btn(has?'继续答题':wrong?'打开错题本':'开始练习 · 5 题',action,'primary')}${btn('查看知识讲解',`learn(${t})`)}</div></div><div class="ring" style="--per:${count(s.done)/9*100}%"><div><b>${count(s.done)} / 9</b><small>已学专题</small></div></div></div>${petCard()}</section>
+<div class="three">${join([['原创题已练',z.size+' / 315'],['练习正确率',z.rate],['编程已通过',count(s.code)+' / 26']].map(([x,y])=>`<article><div class="metric"><small>${x}</small><strong>${y}</strong></div></article>`))}</div>
+<div class="split"><h2>学习路线</h2>${btn('查看全部专题','go(1)','smallBtn')}</div><section class="grid">${join([['学一个知识点','读例题，手算一次，再对照代码。','知识学习','go(1)'],['测一测掌握程度','按专题练习，或计时完成 25 道客观题。','刷题训练','go(2)'],['挑战历年真题','13 套真题答题卡，配套 26 道编程题。','历年真题','go(3)']].map(([a,b,c,d],i)=>`<article><div class="k">0${i+1}</div><h3>${a}</h3><p class="muted">${b}</p>${btn(c+' →',d)}</article>`))}</section>`}
+function learn(t){lesson=t;go(1)}
+function mark(k,t){s[k][t]=!s[k][t];save();render()}
+function study(){
+let t=lesson,[name,goal,eg,pit,code,bv,video]=L[t-1]
+return `<div class="split"><h2>五级知识地图</h2>${link('CCF 考试大纲','https://gesp.ccf.org.cn/101/attach/1725194710286368.pdf#page=22')}</div><div class="duo" style="grid-template-columns:var(--cols)"><article><div class="list topics">${join(L.map(([x],i)=>btn(`${pad(i+1)}　${x}${s.done[i+1]?' ✓':''}`,`learn(${i+1})`,t===i+1?'on':'')))}</div></article><article class="lesson"><span class="k">专题 ${pad(t)}　/　09</span><h2>${name}</h2><p>${goal}</p><h3>跟着算一遍</h3><p>${eg}</p><h3>C++ 代码片段</h3><pre>${esc(code)}</pre><div class="tip"><strong>易错提醒　</strong>${pit}</div><div class="row">${link('视频 · '+video,'https://www.bilibili.com/video/'+bv+'/')}${btn(s.videos[t]?'已看完 ✓':'标记已看',`mark('videos',${t})`,'smallBtn')}</div><div class="row">${btn(s.done[t]?'已学完 ✓':'标记学完',`mark('done',${t})`)}${btn('练习 5 题',`drill(${t})`,'primary')}${t<9?btn('下一专题 →',`learn(${t+1})`):''}</div></article></div>`
+}
+const shuffle=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])
+function pick(t,n,tf){let a=shuffle(all.filter(q=>(!t||q.t===t)&&(tf==null||(q.o.length===2)===tf))).sort((a,b)=>(s.stats[a.id]?.[0]||0)-(s.stats[b.id]?.[0]||0)),seen=new Set();return a.filter(q=>{let k=q.t+'.'+q.f;if(seen.has(k))return false;seen.add(k);return true}).slice(0,n).map(q=>q.id)}
+function start(ids,source=null){if(!source)pending=null;task={ids,ans:[],source};idx=0;shown=false;go('quiz')}
+function drill(t){start(pick(t,5))}
+let pending=null
+function variant(id){if(task&&!task.source&&idx+1<task.ids.length)pending={task,idx,shown};let q=B[id],a=shuffle(all.filter(x=>x.t===q.t&&x.f===q.f&&x.id!==id)).sort((a,b)=>(s.stats[a.id]?.[0]||0)-(s.stats[b.id]?.[0]||0));start([a[0].id],id)}
+function train(){return `<div class="row tabbar">${btn('专项训练','go(2)','on')}${btn(s.mock?'继续模拟':'综合模拟','mockStart()')}${btn('编程题库 · 26',"go('code')")}</div>${task&&task.ans.length<task.ids.length?`<article>${btn('继续本轮练习',"go('quiz')")}</article>`:''}<div class="split"><h2>原创专项练习</h2>${btn('混合练习 · 5 题','drill(0)','primary')}</div><small>63 个题型，每个题型 5 个变式。每轮优先抽取练习较少的题。</small><div class="grid">${join(L.map(([x,y],i)=>{let z=stat(i+1);return `<article><div class="k">专题 ${pad(i+1)}</div><h3>${x}</h3><p class="muted">${y}</p><small>已练 ${z.size}/35　正确率 ${z.rate}</small>${bar(z.size/35*100)}<div class="row">${topicBtn(i+1)}</div></article>`}))}</div><article><h3>综合模拟 · 客观题</h3><p>15 道单选、10 道判断，每题 2 分，共 50 分。练习计时 30 分钟，刷新后继续计时。</p>${btn(s.mock?'继续模拟':'开始计时模拟','mockStart()','primary')}</article>`}
+function record(q,a){let z=s.stats[q.id]??=[0,0];z[0]++;if(q.i===a){z[1]++;delete s.wrong[q.id];return reward(q.id)}s.wrong[q.id]={a};return false}
+function letter(q,i){return i==null?'未答':q.o.length===2?q.o[i]:'ABCD'[i]}
+function quiz(exam=false){
+let r=exam?s.mock:task,j=exam?r.pos:idx,q=B[r.ids[j]],a=r.ans[j],graded=!exam&&a!=null
+return `<div class="split"><h2>${exam?'计时模拟':r.source?'举一反三':title(q.t)} · ${j+1} / ${r.ids.length}</h2>${exam?'<strong class="k" id="time"></strong>':btn('回到训练','go(2)')}</div>${bar((j+1)/r.ids.length*100)}<div class="${exam?'duo':''}"><article><span class="tag">${q.o.length===2?'判断题':'单选题'} · 原创</span><div class="q">${esc(q.q)}</div>${join(q.o.map((o,i)=>`<button class="option ${graded?(i===q.i?'right':i===a?'wrong':''):a===i?'on':''}" ${graded?'disabled':''} onclick="answer(${i})"><b>${q.o.length===2?'':'ABCD'[i]}</b>${esc(o)}</button>`))}
+${graded?`<div class="feedback" role="status"><strong class="${a===q.i?'good':'bad'}">${a===q.i?'回答正确'+(shown?' · 食物 +1':''):'再想一想 · 正确答案 '+letter(q,q.i)}</strong><br>${esc(q.e)}</div><div class="row">${btn(j+1===r.ids.length?'查看本轮成绩':'下一题 →','nextQ()','primary')}${btn('同类变式',`variant('${q.id}')`)}${btn('复习考点',`learn(${q.t})`)}</div>`:''}
+${exam?`<div class="split">${btn('上一题',`jump(${Math.max(0,j-1)})`)}${j<24?btn('下一题',`jump(${j+1})`,'primary'):btn('交卷','finish(false)','primary')}</div>`:''}</article>${exam?`<article><h3>答题卡</h3><p class="muted">已答 ${r.ans.filter(a=>a!=null).length} / 25 · 退出页面仍计时</p><div class="numbers">${join(r.ids.map((_,i)=>btn(i+1,`jump(${i})`,i===j?'on':r.ans[i]!=null?'done':'')))}</div><br>${btn('交卷并查看解析','finish(false)')}</article>`:''}</div>`
+}
+function answer(i){if(view==='exam'){if(Date.now()>=s.mock.end)return finish(true);s.mock.ans[s.mock.pos]=i;save()}else{if(task.ans[idx]!=null)return;task.ans[idx]=i;shown=record(B[task.ids[idx]],i);save()}render()}
+function resumeGroup(){if(!pending)return;({task,idx,shown}=pending);pending=null;nextQ()}
+function nextQ(){if(idx+1===task.ids.length){recap=task;task=null;go('score')}else{idx++;shown=false;go('quiz')}}
+function mockStart(){if(!s.mock){s.mock={ids:[...pick(0,15,false),...pick(0,10,true)],ans:[],pos:0,end:Date.now()+1800000};save()}go('exam')}
+function jump(i){s.mock.pos=i;save();render()}
+function finish(auto){let r=s.mock;if(!r)return;if(!auto&&!confirm(`已答 ${r.ans.filter(a=>a!=null).length} / 25 题，确认交卷？未答题按错题计。`))return
+r.ids.forEach((id,i)=>record(B[id],r.ans[i]));r.date=new Date().toLocaleDateString('zh-CN');r.score=points(r)*2;s.history.unshift(r);s.history=s.history.slice(0,30);delete s.mock;save();recap=r;if(!auto||view==='exam')go('score');else render()}
+function points(r){return r.ids.filter((id,i)=>B[id].i===r.ans[i]).length}
+function reviewRow(q,a,i){return `<div class="item"><b class="${q.i===a?'good':'bad'}">${i+1}. ${title(q.t)}　${letter(q,a)} → ${letter(q,q.i)}</b><div class="q">${esc(q.q)}</div><p>${esc(q.o[q.i])} · ${esc(q.e)}</p><div class="row">${btn('重做',`start(['${q.id}'])`)}${btn('举一反三',`variant('${q.id}')`)}</div></div>`}
+function results(){let r=recap;return `<article>${pending&&r.source?btn('继续原来的练习','resumeGroup()','primary'):''}<h2>${r.end?'综合模拟 · '+r.score+' / 50 分':'本轮答对 '+points(r)+' / '+r.ids.length+' 题'}</h2><div class="row">${btn('再练一组','drill(0)','primary')}${btn('错题巩固','go(4)')}${btn('学习报告','go(5)')}</div><h3 style="margin-top:18px">逐题回顾 · 我的答案 → 正确答案</h3>${join(r.ids.map((id,i)=>reviewRow(B[id],r.ans[i],i)))}</article>`}
+function tick(){if(!s.mock)return;let n=Math.ceil((s.mock.end-Date.now())/1000);if(n<=0)return finish(true);if($('#time'))$('#time').textContent=`剩余 ${pad(Math.floor(n/60))}:${pad(n%60)}`}
+
+
+const pdf=p=>`https://gesp.ccf.org.cn/101/attach/${P[p][1]}.pdf`,ada=p=>`https://adacpp.com/practice/gesp-cpp-5ji-${P[p][0].replace('-','')}${p===1?'?mode=exam':''}`,links=p=>`<div class="paperlinks">${link('CCF 原卷',pdf(p))}${link('逐题解析 · AdaCpp',ada(p))}${link('官方发布页','https://gesp.ccf.org.cn/101/1010/'+P[p][5]+'.html')}</div>`
+const lastHints=['尾指针已经指向末结点，只需接上新结点并更新尾指针。','让前驱和后继互相指向对方，再释放 p。','慢指针走一步，快指针走两步，先检查快指针及其后继。','105 除以 45 余 15，45 除以 15 余 0。','只需试到平方根，乘法要先提升到 long long。','遇到首个整除 i 的质数后退出内层循环。','756 连除两次 2、三次 3 后剩 7。','从递归出口回代，1+2+3+4=10。','相等的数也要跳过，所以 ≤ x 时左端右移。','当前运力足够时，再尝试更小的可行运力。','遇到相等值先取左段，才能维持原顺序。','比较对象是当前扫描元素和枢轴，等于枢轴也放到左边。','把第一场换成结束最早的一场，后面的安排仍可保留。','最优连续段为 3、−1、5，和为 7。','个位由对 10 取余得到，进位用整除 10 得到。','已知插入点，无需再从头查找。','释放结点后再读它的 next 不安全，应先保存后继。','若 a < b，第一次迭代会把两者交换。','更小的合数倍数已经有更小的质因子。','i 每轮翻倍，紧确量级为 Θ(log n)。本题按常见考法选错，严格说 O(n) 也是宽松的上界。','遇到可行值先记录位置，再向右寻找更大的下标。','每次取到最小元素，会退化为平方级。','每层工作量为线性，层数为对数级。','用 1、3、4 凑 6，选 3+3 比选 4+1+1 更少。','低位借 1 后，下一位应减 1，不能加 1。']
+function programming(p){return join(P.flatMap(([date,,,,qs],i)=>qs.map(([id,x],j)=>({date,id,x,i,j}))).reverse().sort((a,b)=>b.i-a.i||a.j-b.j).filter(x=>p==null||x.i===p).map(({date,id,x,i})=>`<div class="item split"><div><small>${date}　·　${id}</small><b>${x}</b></div><div class="row">${link('洛谷提交','https://www.luogu.com.cn/problem/'+id)}${link('看题解',ada(i))}${btn(s.code[id]?'已通过 ✓':'标记通过',`mark('code','${id}')`,s.code[id]?'done':'')}</div></div>`))}
+function codePage(){return `<div class="split"><h2>编程真题 · ${count(s.code)} / 26</h2>${btn('返回训练','go(2)')}</div><article><p>在洛谷提交 C++ 程序，通过后手动打卡。此处只记录进度，不读取洛谷账号。</p>${programming()}</article>`}
+function pName(i){return (i<15?'单选 '+(i+1):'判断 '+(i-14))}
+function papers(){return `<h2>历年真题 · 13 套</h2><p class="muted">对照原卷填写答题卡，客观题按每题 2 分计。编程题在洛谷提交，单独打卡。原卷内含参考答案，练习时请跳过答案表。</p><div class="grid">${join(P.map(([d,,,tags,qs],p)=>{let r=s.papers[p];return `<article><div class="split"><h3>${d.slice(0,4)} 年 ${+d.slice(5)} 月</h3><span class="tag">${r?.submitted?'上次 '+r.last.score+' / 50':r?.a?.some(Boolean)?'已答 '+r.a.filter(Boolean).length+' 题':'未作答'}</span></div><p class="muted">${qs.map(x=>x[1]).join(' · ')}</p><div class="row">${btn(r?.submitted?'查看批改':r?.a?.some(Boolean)?'继续答题':'打开答题卡',`openPaper(${p})`,'primary')}${link('原卷',pdf(p))}</div></article>`}).reverse())}</div>`}
+function openPaper(p){paper=p;s.papers[p]??={a:[]};go('sheet')}
+function pAnswer(i,a){let r=s.papers[paper];if(r.submitted)return;r.a[i]=a;save();$('#p'+i).innerHTML=choices(i);$('#answered').textContent=r.a.filter(Boolean).length}
+function choices(i){let r=s.papers[paper],a=r.a[i],correct=P[paper][2][i];return join([...(i<15?'ABCD':'√×')].map(x=>btn(x,`pAnswer(${i},'${x}')`,r.submitted?x===correct?'right':x===a?'wrong':'':x===a?'on':'')))}
+function pGrade(){let r=s.papers[paper];if(r.submitted)return;let n=r.a.filter(Boolean).length;if(!n){$('#pn').textContent='请先选择答案。';return}if(n<25&&!confirm(`尚有 ${25-n} 题未答，交卷后计为错题。现在交卷吗？`))return
+let score=0;[...P[paper][2]].forEach((x,i)=>{let id=`p${paper}.${i}`;if(r.a[i]===x){score+=2;delete s.wrong[id];reward(id)}else s.wrong[id]={a:r.a[i]}})
+r.last={score,a:[...r.a]};r.submitted=true;save();go('sheet')}
+function pReset(){let r=s.papers[paper];r.submitted=false;r.a=[];save();go('sheet')}
+function paperHint(p,i){let t=+P[p][3][i];return `<small>${p===12?lastHints[i]:p===1&&i===16?'题目对切块形状限制不完整，若要求整边长正方形，可用二分求最大边长。':title(t)+' · 详见本期逐题解析'}</small>${t?btn('相关专项',`drill(${t})`,'smallBtn'):''}`}
+function sheet(){
+let p=paper,[date,,key]=P[p],r=s.papers[p]
+return `<div class="split"><h2>${date} · C++ 五级</h2>${btn('全部真题','go(3)')}</div>${links(p)}<p class="muted">批改参考 AdaCpp 对应期次的答案。个别资料的判断题答案有分歧，复核时以 CCF 原卷为准。若未显示 PDF，请点上方原卷链接。</p><div class="duo"><article style="padding:10px"><iframe src="${pdf(p)}" title="CCF ${date} 原卷"></iframe></article><article><div class="split"><h3>${r.submitted?'客观题 '+r.last.score+' / 50 分':'答题卡　<span id="answered">'+r.a.filter(Boolean).length+'</span> / 25'}</h3>${r.submitted?btn('重新作答','pReset()'):btn('交卷','pGrade()','primary')}</div><small id="pn">${r.submitted?'绿色为参考答案，红色为错选项。':'答案自动保存在本机。'}</small><div class="sheet compact">${join([...key].map((x,i)=>`<div class="item">${i===0?'<b>一、单选题</b>':i===15?'<b>二、判断题</b>':''}<div class="row"><strong>${pad(i<15?i+1:i-14)}</strong><div class="row" id="p${i}">${choices(i)}</div></div>${r.submitted?`<small class="${x===r.a[i]?'good':'bad'}">我的答案 ${r.a[i]||'未答'}　参考 ${x}</small>${paperHint(p,i)}`:''}</div>`))}</div></article></div><article><h3>本期编程题</h3>${programming(p)}</article>`
+}
+function retryPaper(p,i){let id='p'+p+'.'+i;return `<div class="item"><h3>${P[p][0]} · ${pName(i)}</h3>${links(p)}<p class="muted">对照原卷重做，答对后移出错题本。</p><div class="row">${join([...(i<15?'ABCD':'√×')].map(x=>btn(x,`recheck(${p},${i},'${x}')`)))}</div><div id="retry${p}_${i}"></div><details><summary>核对答案与考点</summary>上次 ${s.wrong[id].a||'未答'} · 参考 ${P[p][2][i]}${paperHint(p,i)}</details></div>`}
+function recheck(p,i,a){let id=`p${p}.${i}`;if(P[p][2][i]===a){delete s.wrong[id];reward(id);save();render();$('#feedback').textContent='回答正确，已移出错题本。'}else{ s.wrong[id]={a};save();$('#retry'+p+'_'+i).textContent='请再核对一次原题。'}}
+function mistakes(){let ids=Object.keys(s.wrong),own=ids.filter(k=>B[k]),real=ids.filter(k=>k[0]==='p')
+return `<h2>错题巩固 · ${ids.length} 题</h2><div class="good" id="feedback" role="status"></div>${!ids.length?`<article><p>目前没有待复习的错题。</p>${btn('练习 5 题','drill(0)','primary')}</article>`:''}${own.length?`<article><div class="split"><h3>原创练习 · ${own.length} 题</h3>${btn('开始重做','start(Object.keys(s.wrong).filter(k=>B[k]).slice(0,10))','primary')}</div><p class="muted">每轮最多重做 10 题。原题答对后移出，做变式不会消除原题记录。</p>${join(own.map((id,i)=>`<div class="item"><div class="q">${esc(B[id].q)}</div><div class="row">${btn('独立重做',`start(['${id}'])`)}${btn('举一反三',`variant('${id}')`)}<details><summary>解析</summary>${esc(B[id].e)}</details></div></div>`))}</article>`:''}${real.length?`<article><h3>历年真题 · ${real.length} 题</h3>${join(real.map(id=>retryPaper(...id.slice(1).split('.').map(Number))))}</article>`:''}`}
+function report(){let z=stat();return `<div class="split"><h2>学习报告</h2>${btn('练习推荐专题',`drill(${order()[0]})`,'primary')}</div><div class="three">${join([['专题已学',count(s.done)+'/9'],['视频已看',count(s.videos)+'/9'],['待巩固',count(s.wrong)+' 题']].map(([a,b])=>`<article><small>${a}</small><b class="big">${b}</b></article>`))}</div><article><h3>原创练习 · ${z.c} / ${z.n} 次答对</h3><p class="muted">统计专项、模拟及重做的每次作答。低于 80% 的专题优先复习，少量作答仅供参考。</p>${join(order().map(t=>{let x=stat(t);return `<div class="item split"><b>${title(t)}</b><div class="row"><span class="${x.n&&x.c/x.n<.8?'bad':''}">${x.c} / ${x.n}　${x.rate}</span>${btn('去练习',`drill(${t})`,'smallBtn')}</div></div>`}))}</article><article><h3>模拟成绩 · 最近 30 次</h3>${s.history.length?join(s.history.map((r,i)=>`<div class="item split">${r.date}　${r.score}/50 ${btn('查看解析',`recap=s.history[${i}];go('score')`)}</div>`)):btn('开始模拟','mockStart()')}</article><article><h3>真题客观题 · 各期最近成绩</h3>${join(P.map(([d],p)=>s.papers[p]?.last?`<div class="item split">${d}　${s.papers[p].last.score}/50 ${btn('打开答题卡',`openPaper(${p})`)}</div>`:'').reverse())||btn('选择试卷','go(3)')}</article><article><h3>编程题已通过 ${count(s.code)} / 26</h3>${btn('查看打卡记录',"go('code')")}</article>`}
+function go(v){view=v;render();window.scrollTo(0,0)}
+function render(){
+let active=typeof view==='number'?view:view==='pet'?0:view==='sheet'?3:2
+$('nav').innerHTML=join(nav.map((n,i)=>btn(n,`go(${i})`,active===i?'active':'')))
+$('#buddy').textContent=`${s.names[s.pet]} · 食物 ${wallet().food}`
+let routes={0:home,1:study,2:train,3:papers,4:mistakes,5:report,pet:()=>`<section class="duo">${petCard(true)}<article><h3>伙伴图鉴</h3>${join(petData[s.pet].stages.map((x,i)=>`<div class="split">${i+1}　${x.e} ${x.n}<small>${x.xp} 成长值</small></div>`))}</article></section>`,quiz,exam:()=>quiz(true),score:results,sheet,code:codePage}
+$('main').innerHTML=routes[view]();tick()
+}
+window.addEventListener('storage',e=>{if(e.key===W){$('#buddy').textContent=`${s.names[s.pet]} · 食物 ${wallet().food}`;if(view===0||view==='pet')render()}})
+setInterval(tick,1000);render()
+
+</script></body></html>
